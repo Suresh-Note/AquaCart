@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { getMessaging, type Message } from "firebase-admin/messaging";
-import type { Channel, Delivery, Stage } from "../fulfillment";
+import { stages, type Channel, type Delivery, type Stage } from "../fulfillment";
 import { backend, localDemo } from "./firebase-admin";
 
 export interface Notice {
@@ -114,6 +114,13 @@ export function notificationSender(
           note: "Configure EmailJS on the server.",
         };
       url = "https://api.emailjs.com/api/v1.0/email/send";
+      const step = stages.indexOf(n.stage) + 1;
+      // Never include local addresses, private preview URLs or buyer IDs in image requests.
+      const host = env.VERCEL_PROJECT_PRODUCTION_URL;
+      const art = env.VERCEL_ENV === "production" && host &&
+        /^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(host)
+        ? `https://${host}/aquacart-drop.gif`
+        : "";
       payload = {
         service_id,
         template_id,
@@ -125,6 +132,10 @@ export function notificationSender(
           message: emailCopy[n.stage][1],
           order_id: n.orderId,
           order_status: n.stage,
+          order_step: step,
+          order_progress: (step * 100) / stages.length,
+          has_art: Boolean(art),
+          drop_url: art,
         },
       };
     } else {

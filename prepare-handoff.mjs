@@ -16,7 +16,7 @@ const files = [
   "check-setup.mjs", "prepare-handoff.mjs", "Build-AquaCart-APK.bat", "build-apk.ps1",
   "mobile-app/sync-catalog.mjs", "mobile-app/App.tsx", "mobile-app/index.ts", "mobile-app/app.json",
   "mobile-app/app.config.js", "mobile-app/tsconfig.json",
-  "admin-panel/next.config.ts", "admin-panel/tsconfig.json",
+  "admin-panel/next.config.ts", "admin-panel/tsconfig.json", "admin-panel/public/aquacart-drop.gif",
   "firebase/firestore.indexes.json", "firebase/firestore.rules",
   "firebase/seed/products.json", "firebase/seed/seed-products.mjs",
 ];

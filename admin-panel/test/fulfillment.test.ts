@@ -28,7 +28,35 @@ import {
 } from "../app/api/notification-settings/route";
 import { dispatchNotice } from "../lib/server/notifications";
 import { notificationSender } from "../lib/server/notification-providers";
-import { channels } from "../lib/fulfillment";
+import { channels, stages } from "../lib/fulfillment";
+
+test("email progress follows fulfillment and only production uses hosted artwork", async () => {
+  const outgoing: Record<string, unknown>[] = [];
+  const send = (environment: string) => notificationSender({
+    EMAILJS_PUBLIC_KEY: "test",
+    EMAILJS_SERVICE_ID: "service",
+    EMAILJS_TEMPLATE_ID: "template",
+    VERCEL_ENV: environment,
+    VERCEL_PROJECT_PRODUCTION_URL: "shop.example.test",
+  }, {
+    post: async (_, init) => {
+      outgoing.push(JSON.parse(String(init?.body)).template_params);
+      return new Response("OK");
+    },
+    push: async () => { throw new Error("Unexpected push"); },
+  });
+  const order = { email: "customer@example.test", orderId: "AC-123" };
+  for (const stage of stages) await send("production")("email", { ...order, stage });
+  assert.deepEqual(outgoing.map(x => x.order_step), [1, 2, 3, 4]);
+  assert.deepEqual(outgoing.map(x => x.order_progress), [25, 50, 75, 100]);
+  for (const mail of outgoing) {
+    assert.equal(mail.has_art, true);
+    assert.equal(mail.drop_url, "https://shop.example.test/aquacart-drop.gif");
+  }
+  await send("preview")("email", { ...order, stage: "processing" });
+  assert.equal(outgoing[4].has_art, false);
+  assert.equal(outgoing[4].drop_url, "");
+});
 
 test(
   "cash order fulfillment, account contacts, live history and isolated provider delivery",
