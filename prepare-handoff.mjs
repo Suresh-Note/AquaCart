@@ -12,7 +12,7 @@ mkdirSync(dirname(destination), { recursive: true });
 mkdirSync(destination);
 const files = [
   "README.md", "requirements.txt", ".gitignore", ".firebaserc", "firebase.json", "firebase.test.json",
-  "project-env.ps1", "Start-AquaCart.bat", "Open-AquaCart-on-Phone.bat",
+  "project-env.ps1", "Start-AquaCart.bat", "Open-AquaCart-on-Phone.bat", "emailjs-order.html",
   "check-setup.mjs", "prepare-handoff.mjs", "Build-AquaCart-APK.bat", "build-apk.ps1",
   "mobile-app/sync-catalog.mjs", "mobile-app/App.tsx", "mobile-app/index.ts", "mobile-app/app.json",
   "mobile-app/app.config.js", "mobile-app/tsconfig.json",
