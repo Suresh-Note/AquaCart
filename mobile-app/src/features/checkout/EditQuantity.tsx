@@ -1,3 +1,4 @@
+import { FormScroll } from "../../components/FormScroll";
 import { useState } from "react";
 import { Modal, View, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -21,7 +22,7 @@ export default function EditQuantity({
     <>
       <Action
         secondary
-        title="Edit quantity"
+        title={String(quantity) + " ⌄"}
         disabled={disabled}
         onPress={() => {
           setDraft(String(quantity));
@@ -42,29 +43,33 @@ export default function EditQuantity({
             padding: 18,
           }}
         >
-          <View style={ui.card}>
-            <Text style={ui.body}>{product.name}</Text>
-            <Field
-              label={`Quantity (1–${product.maxQuantity})`}
-              value={draft}
-              onChangeText={setDraft}
-              keyboardType="number-pad"
-              selectTextOnFocus
-            />
-            <Action
-              title="Update cart quantity"
-              disabled={
-                !/^\d+$/.test(draft) ||
-                Number(draft) < 1 ||
-                Number(draft) > product.maxQuantity
-              }
-              onPress={() => {
-                change(Number(draft));
-                show(false);
-              }}
-            />
-            <Action title="Cancel" secondary onPress={() => show(false)} />
-          </View>
+          <FormScroll
+            contentContainerStyle={{ flexGrow: 1, justifyContent: "center" }}
+          >
+            <View style={ui.card}>
+              <Text style={ui.body}>{product.name}</Text>
+              <Field
+                label={`Quantity (1–${product.maxQuantity})`}
+                value={draft}
+                onChangeText={setDraft}
+                keyboardType="number-pad"
+                selectTextOnFocus
+              />
+              <Action
+                title="Update cart quantity"
+                disabled={
+                  !/^\d+$/.test(draft) ||
+                  Number(draft) < 1 ||
+                  Number(draft) > product.maxQuantity
+                }
+                onPress={() => {
+                  change(Number(draft));
+                  show(false);
+                }}
+              />
+              <Action title="Cancel" secondary onPress={() => show(false)} />
+            </View>
+          </FormScroll>
         </SafeAreaView>
       </Modal>
     </>

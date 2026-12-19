@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Text, View } from "react-native";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { Text, View, Pressable } from "react-native";
 import {
   collection,
   doc,
@@ -23,6 +24,7 @@ interface Booking {
 const empty = { product: "", issue: "", address: "", preferredDate: "" };
 export default function ServiceBookings({ uid }: { uid: string }) {
   const { ui } = useTheme();
+  const [history, showHistory] = useState(false);
   const [form, setForm] = useState(empty),
     [bookings, setBookings] = useState<Booking[] | null>(null),
     [busy, setBusy] = useState(false),
@@ -71,6 +73,7 @@ export default function ServiceBookings({ uid }: { uid: string }) {
       });
       setMessage("Booking requested · " + result.bookingId);
       setForm(empty);
+      showHistory(true);
       submission.current = null;
     } catch (e) {
       setMessage(e instanceof Error ? e.message : "Could not request service.");
@@ -86,56 +89,115 @@ export default function ServiceBookings({ uid }: { uid: string }) {
     /^\d{4}-\d{2}-\d{2}$/.test(form.preferredDate);
   return (
     <>
-      <View style={ui.card}>
-        <Text style={ui.title}>Book a service</Text>
-        {(
-          [
-            ["product", "Product or model", 120],
-            ["issue", "Describe the issue", 600],
-            ["preferredDate", "Preferred date (YYYY-MM-DD)", 10],
-            ["address", "Service address", 300],
-          ] as const
-        ).map(([key, label, max]) => (
-          <Field
-            key={key}
-            label={label}
-            editable={!busy}
-            maxLength={max}
-            value={form[key]}
-            multiline={key === "issue" || key === "address"}
-            onChangeText={(v) => setForm((s) => ({ ...s, [key]: v }))}
-          />
+      <View
+        style={[ui.row, { gap: 0, backgroundColor: ui.card.backgroundColor }]}
+      >
+        {["Book a service", "My bookings"].map((name, i) => (
+          <Pressable
+            key={name}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: history === !!i }}
+            onPress={() => showHistory(!!i)}
+            style={{
+              flex: 1,
+              paddingVertical: 13,
+              alignItems: "center",
+              borderBottomWidth: 3,
+              borderColor:
+                history === !!i ? ui.brand.color : ui.card.borderColor,
+            }}
+          >
+            <Text
+              style={[
+                ui.label,
+                {
+                  fontWeight: "700",
+                  color: history === !!i ? ui.brand.color : ui.label.color,
+                },
+              ]}
+            >
+              {name}
+            </Text>
+          </Pressable>
         ))}
-        <Action
-          title={busy ? "Submitting…" : "Request service"}
-          disabled={!valid || busy}
-          onPress={submit}
-        />
-        {message && (
-          <Text accessibilityLiveRegion="polite" style={ui.body}>
-            {message}
-          </Text>
-        )}
       </View>
-      <Text style={ui.title}>My service bookings</Text>
-      {readError ? (
-        <Text style={ui.error}>{readError}</Text>
-      ) : !bookings?.length ? (
-        <Text style={ui.body}>
-          {bookings ? "No service bookings yet." : "Loading bookings…"}
-        </Text>
-      ) : null}
-      {bookings?.map((b) => (
-        <View key={b.id} style={ui.card}>
-          <Text style={ui.label}>
-            {b.status.toUpperCase()} · {b.preferredDate}
-          </Text>
-          <Text style={ui.body}>{b.product}</Text>
-          <Text style={ui.body}>{b.issue}</Text>
-          <Text style={ui.body}>{b.address}</Text>
-          <Text style={ui.body} selectable>{b.id}</Text>
-        </View>
-      ))}
+      {!history ? (
+        <>
+          <View style={[ui.card, ui.secondary, ui.row]}>
+            <Ionicons
+              name="construct-outline"
+              size={30}
+              color={ui.brand.color}
+            />
+            <View style={{ flex: 1, gap: 4 }}>
+              <Text style={ui.title}>Purifier service</Text>
+              <Text style={ui.label}>
+                Choose a preferred date and track your request in My bookings.
+              </Text>
+            </View>
+          </View>
+          <View style={ui.card}>
+            <Text style={ui.eyebrow}>Service details</Text>
+            {(
+              [
+                ["product", "Product or model", 120],
+                ["issue", "Describe the issue", 600],
+                ["preferredDate", "Preferred date (YYYY-MM-DD)", 10],
+                ["address", "Service address", 300],
+              ] as const
+            ).map(([key, label, max]) => (
+              <Field
+                key={key}
+                label={label}
+                editable={!busy}
+                maxLength={max}
+                value={form[key]}
+                multiline={key === "issue" || key === "address"}
+                onChangeText={(v) => setForm((s) => ({ ...s, [key]: v }))}
+              />
+            ))}
+            <Action
+              title={busy ? "Submitting…" : "Request service"}
+              disabled={!valid || busy}
+              onPress={submit}
+            />
+            {message && !message.startsWith("Booking requested") && (
+              <Text accessibilityLiveRegion="polite" style={ui.body}>
+                {message}
+              </Text>
+            )}
+          </View>
+        </>
+      ) : (
+        <>
+          {" "}
+          {message.startsWith("Booking requested") && (
+            <Text accessibilityRole="alert" style={ui.body}>
+              {message}
+            </Text>
+          )}
+          {readError ? (
+            <Text style={ui.error}>{readError}</Text>
+          ) : !bookings?.length ? (
+            <Text style={ui.body}>
+              {bookings ? "No service bookings yet." : "Loading bookings…"}
+            </Text>
+          ) : null}
+          {bookings?.map((b) => (
+            <View key={b.id} style={ui.card}>
+              <Text style={ui.label}>
+                {b.status.toUpperCase()} · {b.preferredDate}
+              </Text>
+              <Text style={ui.title}>{b.product}</Text>
+              <Text style={ui.body}>{b.issue}</Text>
+              <Text style={ui.body}>{b.address}</Text>
+              <Text style={ui.body} selectable>
+                {b.id}
+              </Text>
+            </View>
+          ))}
+        </>
+      )}
     </>
   );
 }

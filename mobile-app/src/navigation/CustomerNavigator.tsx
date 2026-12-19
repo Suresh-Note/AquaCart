@@ -1,6 +1,5 @@
-import Shop from "../features/checkout/Shop";
+import Shop, { type ShopProps } from "../features/checkout/Shop";
 import ServiceBookings from "../features/service-bookings/ServiceBookings";
-
-export default function CustomerNavigator({ uid }: { uid: string }) {
-  return <Shop uid={uid} service={<ServiceBookings uid={uid} />} />;
+export default function CustomerNavigator(props: ShopProps) {
+  return <Shop {...props} service={<ServiceBookings uid={props.uid} />} />;
 }

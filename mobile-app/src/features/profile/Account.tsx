@@ -1,6 +1,9 @@
+import { FormScroll } from "../../components/FormScroll";
+import { ActivityIndicator } from "react-native";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import Referrals from "./Referrals";
 import { useEffect, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { doc, onSnapshot, runTransaction, updateDoc } from "firebase/firestore";
 import type { User } from "firebase/auth";
 import { db } from "../../lib/firebase";
@@ -18,12 +21,14 @@ interface Profile {
 export default function Account({
   user,
   entryRole,
+  logout,
 }: {
   user: User;
   entryRole: Role;
+  logout: () => void;
 }) {
   const { ui } = useTheme();
-  const [expanded, expand] = useState(false);
+
   const [profile, setProfile] = useState<Profile | null | undefined>(undefined);
   const [role, setRole] = useState(entryRole),
     [name, setName] = useState(""),
@@ -88,17 +93,9 @@ export default function Account({
       {error}
     </Text>
   ) : null;
-  if (profile === undefined)
-    return (
-      <View style={ui.card}>
-        <Text style={ui.body}>{error || "Loading your profile…"}</Text>
-        {error ? (
-          <Action title="Retry" onPress={() => retry((n) => n + 1)} />
-        ) : null}
-      </View>
-    );
-  if (profile === null || edit)
-    return (
+
+  const form =
+    profile === null || edit ? (
       <View style={ui.card}>
         <Text style={ui.title}>
           {edit ? "Edit profile" : "Finish your profile"}
@@ -143,80 +140,105 @@ export default function Account({
           />
         ) : null}
       </View>
-    );
-  return (
-    <>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ expanded }}
-        onPress={() => expand(!expanded)}
-        style={[
-          ui.card,
-          { flexDirection: "row", alignItems: "center", padding: 12 },
-        ]}
+    ) : null;
+  const signOut = <Action title="Sign out" secondary onPress={logout} />;
+  if (profile === undefined && !error)
+    return (
+      <View
+        style={{
+          flex: 1,
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 15,
+        }}
       >
-        <View
-          style={[
-            ui.secondary,
-            {
-              width: 42,
-              height: 42,
-              borderRadius: 21,
-              alignItems: "center",
-              justifyContent: "center",
-            },
-          ]}
+        <Ionicons name="water" color={ui.ocean.color} size={50} />
+        <Text
+          style={[ui.brand, { fontStyle: "italic", color: ui.ocean.color }]}
         >
-          <Text style={[ui.brand, { fontSize: 19 }]}>
+          AquaCart
+        </Text>
+        <ActivityIndicator
+          accessibilityLabel="Loading your profile"
+          color={ui.brand.color}
+        />
+      </View>
+    );
+  if (
+    !profile ||
+    (profile.role === "dealer" && profile.dealerStatus !== "approved")
+  )
+    return (
+      <FormScroll
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={ui.page}
+      >
+        <Text style={ui.brand}>AquaCart</Text>
+        {profile === undefined ? (
+          <View style={ui.card}>
+            <Text style={ui.body}>{error || "Loading your profile…"}</Text>
+            {error ? (
+              <Action title="Retry" onPress={() => retry((n) => n + 1)} />
+            ) : null}
+          </View>
+        ) : (
+          (form ?? (
+            <View style={ui.card}>
+              <Text style={ui.eyebrow}>Dealer application</Text>
+              <Text style={ui.title}>
+                {profile?.dealerStatus === "rejected"
+                  ? "Application rejected"
+                  : "Pending approval"}
+              </Text>
+              <Text style={ui.body}>{profile?.businessName}</Text>
+              <Text style={ui.label}>{user.email}</Text>
+            </View>
+          ))
+        )}
+        {signOut}
+      </FormScroll>
+    );
+  const details = form ?? (
+    <View style={ui.card}>
+      <View style={ui.row}>
+        <View style={[ui.iconButton, ui.secondary]}>
+          <Text style={[ui.brand, { fontSize: 20 }]}>
             {profile.displayName.trim()[0]?.toUpperCase()}
           </Text>
         </View>
-        <View style={{ flex: 1 }}>
-          <Text
-            numberOfLines={1}
-            style={[ui.body, { color: ui.title.color, fontWeight: "700" }]}
-          >
+        <View style={{ flex: 1, gap: 3 }}>
+          <Text style={[ui.title, { fontSize: 20 }]}>
             {profile.displayName}
           </Text>
-          <Text style={ui.label}>
-            {profile.role === "dealer" ? "Dealer" : "Customer"}
-          </Text>
+          <Text style={ui.label}>{user.email}</Text>
         </View>
-        <Text style={[ui.label, { color: ui.brand.color, fontWeight: "700" }]}>
-          {expanded ? "Close  −" : "My account  +"}
-        </Text>
-      </Pressable>
-      {expanded && (
-        <>
-          <Text style={ui.body}>{user.email}</Text>
-          <Action
-            secondary
-            title="Edit profile"
-            onPress={() => {
-              setName(profile.displayName);
-              setEdit(true);
-              setError("");
-            }}
-          />
-          {feedback}
-          <Referrals />
-          <NotificationSettings uid={user.uid} email={user.email} />
-        </>
-      )}
-      {profile.role === "customer" ? (
-        <CustomerNavigator uid={user.uid} />
-      ) : profile.dealerStatus === "approved" ? (
-        <DealerNavigator uid={user.uid} />
-      ) : (
-        <View style={ui.card}>
-          <Text style={ui.title}>
-            {profile.dealerStatus === "rejected"
-              ? "Application rejected"
-              : "Pending approval"}
-          </Text>
-          <Text style={ui.body}>{profile.businessName}</Text>
-        </View>
-      )}
+      </View>
+      <Text style={ui.eyebrow}>
+        {profile.role === "dealer"
+          ? "Approved dealer · " + profile.businessName
+          : "Customer account"}
+      </Text>
+      <Action
+        secondary
+        title="Edit profile"
+        onPress={() => {
+          setName(profile.displayName);
+          setEdit(true);
+          setError("");
+        }}
+      />
+      {feedback}
+    </View>
+  );
+  const settings = (
+    <>
+      <Text style={[ui.title, { fontSize: 18 }]}>Account settings</Text>
+      <Referrals />
+      <NotificationSettings uid={user.uid} email={user.email} />
+      {signOut}
     </>
   );
+  const Navigator =
+    profile.role === "dealer" ? DealerNavigator : CustomerNavigator;
+  return <Navigator uid={user.uid} details={details} settings={settings} />;
 }

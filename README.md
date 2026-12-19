@@ -2,11 +2,18 @@
 
 AquaCart is an Android storefront for water purifiers, parts and service bookings. Customers shop at retail prices. Approved dealers use the same catalog with wholesale pricing and bulk quantities. Both use cash on delivery.
 
-[**Download AquaCart.apk**](https://github.com/Suresh-Note/AquaCart/releases/download/v0.1.1/AquaCart.apk) for Android 7 or newer on ARM phones. Tap the downloaded file to install the interview build, then open AquaCart.
+[**Download AquaCart.apk**](https://github.com/Suresh-Note/AquaCart/releases/download/v0.2.0/AquaCart.apk) for Android 7 or newer on ARM phones. Tap the downloaded file to install the interview build, then open AquaCart.
 
 [Open the live admin panel](https://aquacart-9ca16.vercel.app). Admin access requires an authorized account. The demo credentials below work only with the local Firebase emulators.
 
 The Expo app and Next.js dashboard share Firebase Authentication and Firestore. The server checks buyer permissions, calculates order totals and manages order updates. The standalone APK connects to the deployed API without Expo Go or a development server.
+
+## Explore the app
+
+- Search the catalog from **Home**, swipe the featured products or open **Categories**. Sort by price or name. Tap a heart to save a product to the wishlist for this account on this phone.
+- Open a product to zoom in, choose the quantity and add it to **Cart**. Tap **Add address** to enter a delivery address, pick a map pin and continue to the cart. Review the amount before placing a cash-on-delivery order.
+- Use the box icon or **Account** to open **My orders**. Customers can also open **Service** to request a visit or check a booking. Dealers get an orders shortcut and wholesale prices after approval.
+- Switch between light and dark mode in the header. The app respects the device's reduced-motion preference for its custom transitions.
 
 ## Configuration for a fresh checkout
 
@@ -41,7 +48,7 @@ Keep the launcher open. Sign into the [local dashboard](http://127.0.0.1:3000) w
 
 1. Create a customer account and finish the profile. Open KENT Pearl, add two purifiers, enter a delivery address and choose a pin. Map tiles require internet.
 2. Tap **Review order** and check the total. **Go back** leaves the cart editable. **Place order** creates a processing order with cash due on delivery. There is no card payment.
-3. Compare the same `AC-` ID in **Orders** and the admin dashboard. If the connection fails after submitting, open Orders first. **Retry same order** reuses the stored checkout ID.
+3. Compare the same `AC-` ID in **My orders** and the admin dashboard. If the connection fails after submitting, open Orders first. **Retry same order** reuses the stored checkout ID.
 4. As admin, mark the order packed and shipped. Select **Confirm cash and delivery** after collecting cash. The app displays **Cash collected · Delivered**. Open **Notifications** for the push, email and SMS previews at each stage.
 5. Try dealer approval, referral redemption and service scheduling as described below. Local demo data stays on this PC. Metro, Next.js, Firestore and Auth use ports 8081, 3000, 8080 and 9099.
 
@@ -93,13 +100,13 @@ Use this mode only when ready for a real Firebase session and delivery to your o
 1. Configure the root `.env`. Next.js reads server settings from this file on startup. Existing shell and Next.js settings take precedence. Keep private keys outside the mobile app and out of source control. Use either `GOOGLE_APPLICATION_CREDENTIALS` pointing to a private service-account JSON file outside the source tree, or `FIREBASE_SERVICE_ACCOUNT_JSON` containing the JSON. Relative credential paths resolve from the AquaCart root.
 2. Use project `mobile-app-9ca16`, the rules and first admin described below, and the Android client file `mobile-app/google-services.json`. Complete the notification settings under Part 7. Use a clean terminal without emulator overrides and stop other AquaCart servers.
 3. Run `node check-setup.mjs` to identify missing settings without contacting providers or printing keys. This checks the configuration only. Then connect a USB debugging phone and run `.\project-env.ps1 -PhoneTest`. Select that phone if Expo prompts. The command starts Next.js and builds the native Android app locally.
-4. Open **My account** and **Order alerts**, register the phone and save the SMS number. Use an accessible customer email. Place a cash-on-delivery order and verify actual delivery on each channel before recording. Never record private credentials or share `.env`, Firebase exports or service account files.
+4. Open **Account** and **Order alerts**, register the phone and save the SMS number. Use an accessible customer email. Place a cash-on-delivery order and verify actual delivery on each channel before recording. Never record private credentials or share `.env`, Firebase exports or service account files.
 
 ### App polish and referral demo
 
 - Turn on **Dark mode** in the app header. Reopen the app to check that the preference persists on the device. Buttons and product details animate unless the device requests reduced motion.
 - Open a product with a photo and tap **Zoom**. Double-tap, pinch or use the zoom buttons to magnify the image up to 4×. Drag to inspect a detail and use **Reset** to restore the full view.
-- Sign in and open **My account → Invite friends**. Select **Share my code** to open the Android share sheet. On a second account enter that ten-character code and tap **Use invite code**. Return to the first account and tap **Refresh** to see the count increase.
+- Sign in and open **Account → Invite friends**. Select **Share my code** to open the Android share sheet. On a second account enter that ten-character code and tap **Use invite code**. Return to the first account and tap **Refresh** to see the count increase.
 
 Referrals need the current admin server with the authenticated POST route at */api/referrals*. Rebuild the server if running a previously built version. The server stores referral accounts and code lookups in Firestore and credits the inviter once per redeeming account. Self-referrals and direct reciprocal invites are rejected. The count is informational and does not affect order totals. Run **npm test** in the **firebase** folder with Java available to exercise the emulator tests.
 
@@ -136,7 +143,7 @@ KENT Pearl costs ₹6,499 retail. A shopper confirms the cart, delivery text and
 #### Part 4 · Dealer shopping
 
 1. Register through **Dealer** and submit a business name. The app shows **Pending approval**. In the web panel, open **Dealers** and approve or reject the application. The signed-in dealer sees the decision automatically.
-2. An approved dealer can open the KENT Pearl listing, enter a quantity from 1 to 50, and tap **Add to cart**. In the cart, tap **Edit quantity**, enter the new quantity, and tap **Update cart quantity**. The sample wholesale price is ₹5,499 per purifier. Five units total ₹27,495. Customers see the same purifier at ₹6,499 each and can order up to 10.
+2. An approved dealer can open the KENT Pearl listing, enter a quantity from 1 to 50, and tap **Add to cart**. In the cart, tap the quantity between **?** and **+**, enter the new quantity, and tap **Update cart quantity**. The sample wholesale price is ₹5,499 per purifier. Five units total ₹27,495. Customers see the same purifier at ₹6,499 each and can order up to 10.
 3. Place a cash-on-delivery order and return to **Dealer order history**. The order uses the original unit price and quantity. The admin's orders table shows the same ID with **Wholesale** pricing. A rejected dealer sees **Application rejected**.
 
 The server reads the buyer's profile for each quote and checks approval again when it creates the order. To override the sample wholesale price, a project operator can set the integer field `unitPricePaise` on `dealerPrices/kent-pearl` in Firestore. Use a positive amount below 649900 paise. A price change before checkout prompts the buyer to review it. Existing orders retain their original prices. Part 3 orders without a pricing tier appear as retail.
@@ -149,7 +156,7 @@ The catalog contains 12 purifiers, 12 dispensers, 12 pumps, 12 filters and 12 sp
 
 Add products to the same cart and adjust or remove individual lines. Enter the delivery address, open **Choose location on map**, tap a location and confirm **Use this pin**. The map initially opens in Chennai. Opening or panning it does not select an address. The Android WebView loads Leaflet from the AquaCart backend and street tiles over the internet. Map tiles require connectivity. [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/)
 
-Checkout saves each product's quantity and unit price, the total, the written address and the pin in one Firestore order. The buyer can see them in **Orders**. The orders dashboard shows the address and a link to the pin. Earlier incomplete checkouts are visible in the buyer’s history only.
+Checkout saves each product's quantity and unit price, the total, the written address and the pin in one Firestore order. The buyer can see them in **My orders**. The orders dashboard shows the address and a link to the pin. Earlier incomplete checkouts are visible in the buyer’s history only.
 
 The bundled catalog works with an empty emulator. To populate an already running local Firestore emulator, run the following from the project root after installing the admin dependencies. The seed creates missing public product and private dealer-price records and preserves existing operator prices.
 
@@ -160,7 +167,7 @@ node firebase/seed/seed-products.mjs demo-aquacart
 
 #### Part 6 · Service bookings
 
-Sign in as a customer, open **Service bookings**, and enter the product or model, the issue, a preferred date and the service address. Submission returns an `SB-` reference and displays the request in **My service bookings**. Customers can book service even if the purifier was purchased elsewhere.
+Sign in as a customer, open **Service**, and enter the product or model, the issue, a preferred date and the service address. Submission returns an `SB-` reference and displays the request in **My bookings**. Customers can book service even if the purifier was purchased elsewhere.
 
 In the admin panel, open **Service desk** to see incoming requests. **Schedule visit** changes a requested booking to scheduled. **Mark completed** closes a scheduled visit. The customer sees each change through a Firestore listener. Only the customer who submitted the booking and authorized admins can read it.
 

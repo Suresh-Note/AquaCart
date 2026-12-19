@@ -1,4 +1,5 @@
-import { useRef } from "react";
+import { useFormFocus } from "../../components/FormScroll";
+import { useRef, useState } from "react";
 import { useTheme } from "./Theme";
 export { useTheme };
 import {
@@ -57,16 +58,59 @@ export function Action({
   );
 }
 export function Field({ label, ...props }: TextInputProps & { label: string }) {
-  const { ui, dark } = useTheme();
+  const { ui, dark, fontsReady } = useTheme();
+  const [focused, highlight] = useState(false);
+  const report = useFormFocus();
+  const field = useRef<TextInput>(null);
   return (
     <View style={{ gap: 5 }}>
-      <Text style={ui.label}>{label}</Text>
+      <Text
+        onPress={() => field.current?.focus()}
+        style={[
+          ui.label,
+          {
+            fontFamily: fontsReady ? "Inter_500Medium" : undefined,
+            fontWeight: fontsReady ? "normal" : "600",
+            color: focused ? ui.ocean.color : ui.title.color,
+          },
+        ]}
+      >
+        {label}
+      </Text>
       <TextInput
         keyboardAppearance={dark ? "dark" : "light"}
         placeholderTextColor={ui.label.color}
         accessibilityLabel={label}
         {...props}
-        style={ui.input}
+        ref={field}
+        selectionColor={dark ? "#66c9ee70" : "#84cef580"}
+        cursorColor={ui.ocean.color}
+        underlineColorAndroid="transparent"
+        onFocus={(event) => {
+          highlight(true);
+          report(field.current);
+          props.onFocus?.(event);
+        }}
+        onBlur={(event) => {
+          highlight(false);
+          report(null);
+          props.onBlur?.(event);
+        }}
+        style={[
+          ui.input,
+          { fontFamily: fontsReady ? "Inter_500Medium" : "sans-serif-medium" },
+          props.multiline && {
+            minHeight: 76,
+            maxHeight: 132,
+            textAlignVertical: "top",
+          },
+          focused && {
+            borderColor: ui.ocean.color,
+            borderWidth: 2,
+            backgroundColor: dark ? "#092039" : "#f4faff",
+          },
+          label === "Password" && { paddingRight: 48 },
+        ]}
       />
     </View>
   );

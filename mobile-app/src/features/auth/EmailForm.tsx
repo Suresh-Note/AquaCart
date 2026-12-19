@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Image, Text, View } from "react-native";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { Image, Text, View, Pressable } from "react-native";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -36,6 +37,7 @@ export default function EmailForm({
   change: (role: Role) => void;
 }) {
   const { ui } = useTheme();
+  const [visible, see] = useState(false);
   const [register, setRegister] = useState(false),
     [email, setEmail] = useState(""),
     [password, setPassword] = useState("");
@@ -78,33 +80,33 @@ export default function EmailForm({
           flexDirection: "row",
           alignItems: "center",
           gap: 12,
-          padding: 20,
-          borderRadius: 22,
-          backgroundColor: "#074f4b",
+          padding: 16,
+          borderRadius: 14,
+          backgroundColor: "#0648a6",
         }}
       >
         <View style={{ flex: 1, gap: 7 }}>
           <Text
             style={{
-              color: "#97efda",
+              color: "#b3efff",
               letterSpacing: 1.5,
               fontSize: 11,
               fontWeight: "800",
             }}
           >
-            {role === "dealer" ? "DEALER PORTAL" : "WATER CARE"}
+            {role === "dealer" ? "DEALER PORTAL" : "SHOP AQUACART"}
           </Text>
           <Text
             style={{
-              fontSize: 22,
+              fontSize: 23,
               lineHeight: 27,
               color: "white",
               fontWeight: "700",
             }}
           >
             {role === "dealer"
-              ? "Wholesale supplies"
-              : "Purifiers, filters & service"}
+              ? "Bulk orders, dealer prices"
+              : "Water care for your home"}
           </Text>
         </View>
         <View
@@ -132,14 +134,34 @@ export default function EmailForm({
           autoComplete="email"
           keyboardType="email-address"
         />
-        <Field
-          label="Password"
-          value={password}
-          onChangeText={setPassword}
-          secureTextEntry
-          autoCapitalize="none"
-          autoComplete={register ? "new-password" : "current-password"}
-        />
+        <View>
+          <Field
+            label="Password"
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry={!visible}
+            onSubmitEditing={() => {
+              if (!busy) void submit();
+            }}
+            autoCapitalize="none"
+            autoComplete={register ? "new-password" : "current-password"}
+          />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={visible ? "Hide password" : "Show password"}
+            style={[
+              ui.iconButton,
+              { position: "absolute", right: 2, bottom: 2 },
+            ]}
+            onPress={() => see(!visible)}
+          >
+            <Ionicons
+              name={visible ? "eye-off-outline" : "eye-outline"}
+              size={21}
+              color={ui.label.color}
+            />
+          </Pressable>
+        </View>
         {error ? (
           <Text accessibilityRole="alert" style={ui.error}>
             {error}

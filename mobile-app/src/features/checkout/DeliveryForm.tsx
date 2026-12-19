@@ -1,3 +1,4 @@
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useState } from "react";
 import { Modal, Text, View, Linking } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -27,7 +28,10 @@ export default function DeliveryForm({
     (point ? "?lat=" + point.latitude + "&lng=" + point.longitude : "");
   return (
     <View style={ui.card}>
-      <Text style={ui.title}>Delivery address</Text>
+      <View style={ui.row}>
+        <Ionicons name="location-outline" color={ui.brand.color} size={21} />
+        <Text style={[ui.title, { fontSize: 18 }]}>Delivery address</Text>
+      </View>
       <Field
         label="House, street, city and PIN code"
         value={text}

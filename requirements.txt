@@ -21,6 +21,7 @@ Android x86_64 emulator system image, API 34 revision 2
 Expo Go for Android (tested client), 54.0.8
 
 [mobile-app / runtime]
+@expo-google-fonts/inter, 0.4.3
 @expo/vector-icons, 15.1.1
 @react-native-async-storage/async-storage, 2.2.0
 expo, 54.0.38
