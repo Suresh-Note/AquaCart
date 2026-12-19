@@ -1,5 +1,11 @@
 # AquaCart
 
+AquaCart is an Android storefront for water purifiers, parts and service bookings. Customers shop at retail prices. Approved dealers use the same catalog with wholesale pricing and bulk quantities. Both use cash on delivery.
+
+[Open the live admin panel](https://aquacart-9ca16.vercel.app) ? Admin access requires an authorized account. The demo credentials below work only with the local Firebase emulators.
+
+The Expo app and Next.js dashboard share Firebase Authentication and Firestore. The server checks buyer permissions, calculates order totals and manages order updates. The standalone APK connects to the deployed API without Expo Go or a development server.
+
 ## Run the local demo on Windows
 
 Use Node.js 22.13+ or 24 LTS, Android Studio with JDK 21 and Android SDK Platform-Tools. The first launch downloads missing packages and emulator files. Choose one launcher from the AquaCart folder.
