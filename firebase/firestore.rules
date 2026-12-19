@@ -1,0 +1,55 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+    function admin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.enabled == true;
+    }
+    function nameValid(value) {
+      return value is string && value.size() > 0 && value.size() <= 100 && value.matches('.*[^ ].*');
+    }
+    function validProfile(p) {
+      return p.keys().hasAll(['email','displayName','role','businessName','dealerStatus'])
+        && p.keys().hasOnly(['email','displayName','role','businessName','dealerStatus'])
+        && nameValid(p.displayName)
+        && ((p.role == 'customer' && p.businessName == '' && p.dealerStatus == 'none')
+          || (p.role == 'dealer' && nameValid(p.businessName) && p.dealerStatus in ['pending','approved','rejected']));
+    }
+    match /admins/{uid} {
+      allow get: if owner(uid);
+    }
+    match /dealerPrices/{productId} {
+      allow read: if admin() || (request.auth != null
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'dealer'
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.dealerStatus == 'approved');
+    }
+    match /orders/{orderId} {
+      match /notifications/{event} {
+        allow read: if admin();
+      }
+      allow read: if owner(resource.data.buyerId)
+        || (admin() && resource.data.paymentStatus in ['due', 'paid']);
+      // Only the server can place orders and record cash collection.
+    }
+    match /products/{id} {
+      allow read: if true;
+    }
+    match /serviceBookings/{bookingId} {
+      allow read: if admin() || owner(resource.data.customerId);
+    }
+    match /users/{uid} {
+      allow get: if owner(uid) || (admin() && resource.data.role == 'dealer');
+      allow list: if admin() && resource.data.role == 'dealer';
+      allow create: if owner(uid) && validProfile(request.resource.data)
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.dealerStatus in ['none','pending'];
+      allow update: if (owner(uid) && validProfile(request.resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName']))
+        || (admin() && resource.data.role == 'dealer' && resource.data.dealerStatus == 'pending'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['dealerStatus'])
+          && request.resource.data.dealerStatus in ['approved','rejected']);
+    }
+  }
+}

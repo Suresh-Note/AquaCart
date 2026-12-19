@@ -1,0 +1,602 @@
+[
+  {
+    "id": "kent-pearl",
+    "name": "KENT Pearl water purifier",
+    "category": "Purifiers",
+    "description": "Countertop reverse-osmosis purifier with a transparent storage tank.",
+    "retailPaise": 649900,
+    "wholesalePaise": 549900,
+    "sourceUrl": "https://www.gwsro.com/kent-pearl-water-purifiers.html",
+    "imagePath": "/catalog-images/kent-pearl.jpg"
+  },
+  {
+    "id": "pentek-p5",
+    "name": "Pentek P5 sediment filter",
+    "category": "Filters",
+    "description": "5-micron sediment cartridge for a standard 10-inch filter housing.",
+    "retailPaise": 24000,
+    "wholesalePaise": 18000,
+    "sourceUrl": "https://wateranywhere.com/products/pentek-p5-5-micron-10-standard-pentair-water-sediment-filter-cartridge",
+    "imagePath": "/catalog-images/pentek-p5.jpg"
+  },
+  {
+    "id": "omega-pro-luxury-edition-stainless-steel-ro-water-purifier",
+    "name": "OMEGA Pro+ Luxury Edition Stainless Steel RO Water Purifier",
+    "category": "Purifiers",
+    "description": "12 Litre | Zinc + Copper + Alkaline. Purifier for a household or installation project.",
+    "retailPaise": 650000,
+    "wholesalePaise": 520000,
+    "sourceUrl": "https://glaciaura.in/product/omega-pro-luxury-edition-stainless-steel-ro-water-purifier-12-litre-zinc-copper-alkaline/",
+    "imagePath": "/catalog-images/omega-pro-luxury-edition-stainless-steel-ro-water-purifier.jpg"
+  },
+  {
+    "id": "aquax-crux-ro-water-purifier",
+    "name": "AquaX Crux RO Water Purifier",
+    "category": "Purifiers",
+    "description": "12 Litre | RO + UV + UF + Copper + Alkaline. Purifier for a household or installation project.",
+    "retailPaise": 681000,
+    "wholesalePaise": 544800,
+    "sourceUrl": "https://glaciaura.in/product/aquax-crux-ro-water-purifier-12-litre-ro-uv-uf-copper-alkaline/",
+    "imagePath": "/catalog-images/aquax-crux-ro-water-purifier.jpg"
+  },
+  {
+    "id": "aquax-epic-ro-water-purifier",
+    "name": "AquaX Epic RO Water Purifier",
+    "category": "Purifiers",
+    "description": "Copper + Alkaline | RO + UV + UF + TDS. Purifier for a household or installation project.",
+    "retailPaise": 712000,
+    "wholesalePaise": 569600,
+    "sourceUrl": "https://glaciaura.in/product/aquax-epic-ro-water-purifier-copper-alkaline-ro-uv-uf-tds/",
+    "imagePath": "/catalog-images/aquax-epic-ro-water-purifier.jpg"
+  },
+  {
+    "id": "aquax-swift-ro-water-purifier",
+    "name": "AquaX Swift RO Water Purifier",
+    "category": "Purifiers",
+    "description": "10 Litre | Zinc + Copper + Alkaline. Purifier for a household or installation project.",
+    "retailPaise": 743000,
+    "wholesalePaise": 594400,
+    "sourceUrl": "https://glaciaura.in/product/aquax-swift-ro-water-purifier-10-litre-zinc-copper-alkaline/",
+    "imagePath": "/catalog-images/aquax-swift-ro-water-purifier.jpg"
+  },
+  {
+    "id": "omega-pro-luxury-edition-ro-water-purifier",
+    "name": "OMEGA Pro+ Luxury Edition RO Water Purifier",
+    "category": "Purifiers",
+    "description": "Zinc + Copper + Alkaline. Purifier for a household or installation project.",
+    "retailPaise": 774000,
+    "wholesalePaise": 619200,
+    "sourceUrl": "https://glaciaura.in/product/omega-pro-luxury-edition-ro-water-purifier-zinc-copper-alkaline/",
+    "imagePath": "/catalog-images/omega-pro-luxury-edition-ro-water-purifier.jpg"
+  },
+  {
+    "id": "blue-mount-crown-uts-under-sink-ro-water-purifier",
+    "name": "Blue Mount Crown UTS Under Sink RO Water Purifier",
+    "category": "Purifiers",
+    "description": "BM56 | RO + UV + Alkaline. Purifier for a household or installation project.",
+    "retailPaise": 805000,
+    "wholesalePaise": 644000,
+    "sourceUrl": "https://glaciaura.in/product/blue-mount-crown-uts-under-sink-ro-water-purifier-bm56-ro-uv-alkaline/",
+    "imagePath": "/catalog-images/blue-mount-crown-uts-under-sink-ro-water-purifier.jpg"
+  },
+  {
+    "id": "aqua-2090-nxt-ro-water-purifier",
+    "name": "Aqua 2090 NXT RO Water Purifier",
+    "category": "Purifiers",
+    "description": "RO + Copper + Alkaline | 10 Litre. Purifier for a household or installation project.",
+    "retailPaise": 836000,
+    "wholesalePaise": 668800,
+    "sourceUrl": "https://glaciaura.in/product/aqua-2090-nxt-ro-water-purifier-ro-copper-alkaline-10-litre/",
+    "imagePath": "/catalog-images/aqua-2090-nxt-ro-water-purifier.jpg"
+  },
+  {
+    "id": "blue-mount-r-steel-guard-ro-water-purifier",
+    "name": "Blue Mount R Steel Guard RO Water Purifier",
+    "category": "Purifiers",
+    "description": "Silver Shakti Alkaline RO + UV. Purifier for a household or installation project.",
+    "retailPaise": 867000,
+    "wholesalePaise": 693600,
+    "sourceUrl": "https://glaciaura.in/product/blue-mount-r-steel-guard-ro-water-purifier-silver-shakti-alkaline-ro-uv/",
+    "imagePath": "/catalog-images/blue-mount-r-steel-guard-ro-water-purifier.jpg"
+  },
+  {
+    "id": "blue-mount-prime-100-lph-commercial-ro-plant-with-silver-shakti-alkaline-ro-uv",
+    "name": "Blue Mount Prime 100 LPH Commercial RO Plant with Silver Shakti Alkaline RO + UV",
+    "category": "Purifiers",
+    "description": "Purifier for a household or installation project.",
+    "retailPaise": 898000,
+    "wholesalePaise": 718400,
+    "sourceUrl": "https://glaciaura.in/product/blue-mount-prime-100-lph-commercial-ro-plant-with-silver-shakti-alkaline-ro-uv/",
+    "imagePath": "/catalog-images/blue-mount-prime-100-lph-commercial-ro-plant-with-silver-shakti-alkaline-ro-uv.jpg"
+  },
+  {
+    "id": "blue-mount-prime-50-lph-ro-plant",
+    "name": "Blue Mount Prime 50 LPH RO Plant",
+    "category": "Purifiers",
+    "description": "Silver Shakti Alkaline RO + UV. Purifier for a household or installation project.",
+    "retailPaise": 929000,
+    "wholesalePaise": 743200,
+    "sourceUrl": "https://glaciaura.in/product/blue-mount-prime-50-lph-ro-plant-silver-shakti-alkaline-ro-uv/",
+    "imagePath": "/catalog-images/blue-mount-prime-50-lph-ro-plant.jpg"
+  },
+  {
+    "id": "blue-mount-prime-25-lph-ro-plant",
+    "name": "Blue Mount Prime 25 LPH RO Plant",
+    "category": "Purifiers",
+    "description": "Silver Shakti Alkaline RO + UV. Purifier for a household or installation project.",
+    "retailPaise": 960000,
+    "wholesalePaise": 768000,
+    "sourceUrl": "https://glaciaura.in/product/blue-mount-prime-25-lph-ro-plant-silver-shakti-alkaline-ro-uv/",
+    "imagePath": "/catalog-images/blue-mount-prime-25-lph-ro-plant.jpg"
+  },
+  {
+    "id": "avalon-a9-water-dispenser",
+    "name": "Avalon A9 water dispenser",
+    "category": "Dispensers",
+    "description": "a9 bottleless countertop water cooler. Dispensing station for a home or shared drinking-water area.",
+    "retailPaise": 720000,
+    "wholesalePaise": 576000,
+    "sourceUrl": "https://avalonh2o.com/products/a9-bottleless-countertop-water-cooler",
+    "imagePath": "/catalog-images/avalon-a9-water-dispenser.jpg"
+  },
+  {
+    "id": "avalon-a5-ro-water-dispenser",
+    "name": "Avalon A5-RO water dispenser",
+    "category": "Dispensers",
+    "description": "avalon a5 ro. Dispensing station for a home or shared drinking-water area.",
+    "retailPaise": 744000,
+    "wholesalePaise": 595200,
+    "sourceUrl": "https://avalonh2o.com/products/avalon-a5-ro",
+    "imagePath": "/catalog-images/avalon-a5-ro-water-dispenser.jpg"
+  },
+  {
+    "id": "avalon-a3blk-water-dispenser",
+    "name": "Avalon A3BLK water dispenser",
+    "category": "Dispensers",
+    "description": "avalon a3blk. Dispensing station for a home or shared drinking-water area.",
+    "retailPaise": 768000,
+    "wholesalePaise": 614400,
+    "sourceUrl": "https://avalonh2o.com/products/avalon-a3blk",
+    "imagePath": "/catalog-images/avalon-a3blk-water-dispenser.jpg"
+  },
+  {
+    "id": "avalon-a5blk-water-dispenser",
+    "name": "Avalon A5BLK water dispenser",
+    "category": "Dispensers",
+    "description": "avalon a5blk. Dispensing station for a home or shared drinking-water area.",
+    "retailPaise": 792000,
+    "wholesalePaise": 633600,
+    "sourceUrl": "https://avalonh2o.com/products/avalon-a5blk",
+    "imagePath": "/catalog-images/avalon-a5blk-water-dispenser.jpg"
+  },
+  {
+    "id": "avalon-a7-water-dispenser",
+    "name": "Avalon A7 water dispenser",
+    "category": "Dispensers",
+    "description": "a7 freestanding no bottle water cooler. Dispensing station for a home or shared drinking-water area.",
+    "retailPaise": 816000,
+    "wholesalePaise": 652800,
+    "sourceUrl": "https://avalonh2o.com/products/a7-freestanding-no-bottle-water-cooler",
+    "imagePath": "/catalog-images/avalon-a7-water-dispenser.jpg"
+  },
+  {
+    "id": "avalon-a13ct-water-dispenser",
+    "name": "Avalon A13CT water dispenser",
+    "category": "Dispensers",
+    "description": "avalon a13ct. Dispensing station for a home or shared drinking-water area.",
+    "retailPaise": 840000,
+    "wholesalePaise": 672000,
+    "sourceUrl": "https://avalonh2o.com/products/avalon-a13ct",
+    "imagePath": "/catalog-images/avalon-a13ct-water-dispenser.jpg"
+  },
+  {
+    "id": "avalon-a3-water-dispenser",
+    "name": "Avalon A3 water dispenser",
+    "category": "Dispensers",
+    "description": "a3 bottom load standing water cooler. Dispensing station for a home or shared drinking-water area.",
+    "retailPaise": 864000,
+    "wholesalePaise": 691200,
+    "sourceUrl": "https://avalonh2o.com/products/a3-bottom-load-standing-water-cooler",
+    "imagePath": "/catalog-images/avalon-a3-water-dispenser.jpg"
+  },
+  {
+    "id": "avalon-a14-water-dispenser",
+    "name": "Avalon A14 water dispenser",
+    "category": "Dispensers",
+    "description": "a14 bottom loading water cooler. Dispensing station for a home or shared drinking-water area.",
+    "retailPaise": 888000,
+    "wholesalePaise": 710400,
+    "sourceUrl": "https://avalonh2o.com/products/a14-bottom-loading-water-cooler",
+    "imagePath": "/catalog-images/avalon-a14-water-dispenser.jpg"
+  },
+  {
+    "id": "avalon-a6-self-cleaning-water-dispenser",
+    "name": "Avalon A6 self cleaning water dispenser",
+    "category": "Dispensers",
+    "description": "avalon a6 self cleaning. Dispensing station for a home or shared drinking-water area.",
+    "retailPaise": 912000,
+    "wholesalePaise": 729600,
+    "sourceUrl": "https://avalonh2o.com/products/avalon-a6-self-cleaning",
+    "imagePath": "/catalog-images/avalon-a6-self-cleaning-water-dispenser.jpg"
+  },
+  {
+    "id": "avalon-a6-water-dispenser",
+    "name": "Avalon A6 water dispenser",
+    "category": "Dispensers",
+    "description": "a6 bottom loading water cooler. Dispensing station for a home or shared drinking-water area.",
+    "retailPaise": 936000,
+    "wholesalePaise": 748800,
+    "sourceUrl": "https://avalonh2o.com/products/a6-bottom-loading-water-cooler",
+    "imagePath": "/catalog-images/avalon-a6-water-dispenser.jpg"
+  },
+  {
+    "id": "avalon-a5-water-dispenser",
+    "name": "Avalon A5 water dispenser",
+    "category": "Dispensers",
+    "description": "a5 bottleless water cooler. Dispensing station for a home or shared drinking-water area.",
+    "retailPaise": 960000,
+    "wholesalePaise": 768000,
+    "sourceUrl": "https://avalonh2o.com/products/a5-bottleless-water-cooler",
+    "imagePath": "/catalog-images/avalon-a5-water-dispenser.jpg"
+  },
+  {
+    "id": "avalon-a4-water-dispenser",
+    "name": "Avalon A4 water dispenser",
+    "category": "Dispensers",
+    "description": "a4 bottom loading water dispenser. Dispensing station for a home or shared drinking-water area.",
+    "retailPaise": 984000,
+    "wholesalePaise": 787200,
+    "sourceUrl": "https://avalonh2o.com/products/a4-bottom-loading-water-dispenser",
+    "imagePath": "/catalog-images/avalon-a4-water-dispenser.jpg"
+  },
+  {
+    "id": "blue-mount-hd-100-gpd-ro-booster-pump",
+    "name": "Blue Mount HD 100 GPD RO Booster Pump",
+    "category": "Pumps",
+    "description": "Replacement pump for a reverse-osmosis system. Check the pressure, rated flow and power supply against the existing pump.",
+    "retailPaise": 135000,
+    "wholesalePaise": 108000,
+    "sourceUrl": "https://glaciaura.in/product/blue-mount-hd-100-gpd-ro-booster-pump/",
+    "imagePath": "/catalog-images/blue-mount-hd-100-gpd-ro-booster-pump.jpg"
+  },
+  {
+    "id": "cruze-platinum-150-gpd-booster-pump",
+    "name": "Cruze Platinum 150 GPD Booster Pump",
+    "category": "Pumps",
+    "description": "RO water Purifier. Replacement pump for a reverse-osmosis system. Check the pressure, rated flow and power supply against the existing pump.",
+    "retailPaise": 143000,
+    "wholesalePaise": 114400,
+    "sourceUrl": "https://glaciaura.in/product/cruze-platinum-150-gpd-booster-pump-ro-water-purifier/",
+    "imagePath": "/catalog-images/cruze-platinum-150-gpd-booster-pump.jpg"
+  },
+  {
+    "id": "blu-aqua-nano-100-gpd-ro-booster-pump",
+    "name": "Blu Aqua Nano 100 GPD RO Booster Pump",
+    "category": "Pumps",
+    "description": "Replacement pump for a reverse-osmosis system. Check the pressure, rated flow and power supply against the existing pump.",
+    "retailPaise": 151000,
+    "wholesalePaise": 120800,
+    "sourceUrl": "https://glaciaura.in/product/blu-aqua-nano-100-gpd-ro-booster-pump/",
+    "imagePath": "/catalog-images/blu-aqua-nano-100-gpd-ro-booster-pump.jpg"
+  },
+  {
+    "id": "bnqsy-dp-125-100-1-100-gpd-ro-booster-pump",
+    "name": "BNQSY DP-125-100-1 100 GPD RO Booster Pump",
+    "category": "Pumps",
+    "description": "Replacement pump for a reverse-osmosis system. Check the pressure, rated flow and power supply against the existing pump.",
+    "retailPaise": 159000,
+    "wholesalePaise": 127200,
+    "sourceUrl": "https://glaciaura.in/product/bnqsy-dp-125-100-1-100-gpd-ro-booster-pump/",
+    "imagePath": "/catalog-images/bnqsy-dp-125-100-1-100-gpd-ro-booster-pump.jpg"
+  },
+  {
+    "id": "grand-forest-gf-100-gpd-ro-booster-pump",
+    "name": "Grand Forest GF-100 GPD RO Booster Pump",
+    "category": "Pumps",
+    "description": "Replacement pump for a reverse-osmosis system. Check the pressure, rated flow and power supply against the existing pump.",
+    "retailPaise": 167000,
+    "wholesalePaise": 133600,
+    "sourceUrl": "https://glaciaura.in/product/grand-forest-gf-100-gpd-ro-booster-pump/",
+    "imagePath": "/catalog-images/grand-forest-gf-100-gpd-ro-booster-pump.jpg"
+  },
+  {
+    "id": "captain-pure-150-gpd-ro-booster-pump",
+    "name": "Captain Pure 150 GPD RO Booster Pump",
+    "category": "Pumps",
+    "description": "Ro Water Purifier. Replacement pump for a reverse-osmosis system. Check the pressure, rated flow and power supply against the existing pump.",
+    "retailPaise": 175000,
+    "wholesalePaise": 140000,
+    "sourceUrl": "https://glaciaura.in/product/captain-pure-150-gpd-ro-booster-pump-ro-water-purifier/",
+    "imagePath": "/catalog-images/captain-pure-150-gpd-ro-booster-pump.jpg"
+  },
+  {
+    "id": "cruze-platinum-300-gpd-ro-booster-pump",
+    "name": "Cruze Platinum 300 GPD RO Booster Pump",
+    "category": "Pumps",
+    "description": "Replacement pump for a reverse-osmosis system. Check the pressure, rated flow and power supply against the existing pump.",
+    "retailPaise": 183000,
+    "wholesalePaise": 146400,
+    "sourceUrl": "https://glaciaura.in/product/cruze-platinum-300-gpd-ro-booster-pump/",
+    "imagePath": "/catalog-images/cruze-platinum-300-gpd-ro-booster-pump.jpg"
+  },
+  {
+    "id": "e-chen-ec-205-300a-300-gpd-ro-booster-pump",
+    "name": "E-CHEN EC-205-300A 300 GPD RO Booster Pump",
+    "category": "Pumps",
+    "description": "24V DC Diaphragm Booster Pump. Replacement pump for a reverse-osmosis system. Check the pressure, rated flow and power supply against the existing pump.",
+    "retailPaise": 191000,
+    "wholesalePaise": 152800,
+    "sourceUrl": "https://glaciaura.in/product/e-chen-ec-205-300a-300-gpd-ro-booster-pump-24v-dc-diaphragm-booster-pump/",
+    "imagePath": "/catalog-images/e-chen-ec-205-300a-300-gpd-ro-booster-pump.jpg"
+  },
+  {
+    "id": "bluaqua-300-gpd-ro-booster-pump",
+    "name": "BluAqua 300 GPD RO Booster Pump",
+    "category": "Pumps",
+    "description": "24V DC Diaphragm Booster Pump. Replacement pump for a reverse-osmosis system. Check the pressure, rated flow and power supply against the existing pump.",
+    "retailPaise": 199000,
+    "wholesalePaise": 159200,
+    "sourceUrl": "https://glaciaura.in/product/bluaqua-300-gpd-ro-booster-pump-24v-dc-diaphragm-booster-pump/",
+    "imagePath": "/catalog-images/bluaqua-300-gpd-ro-booster-pump.jpg"
+  },
+  {
+    "id": "e-chen-ec-103-75se-24v-dc-ro-diaphragm-booster-pump",
+    "name": "E-CHEN EC-103-75SE 24V DC RO Diaphragm Booster Pump",
+    "category": "Pumps",
+    "description": "70 PSI | 0.85 LPM. Replacement pump for a reverse-osmosis system. Check the pressure, rated flow and power supply against the existing pump.",
+    "retailPaise": 207000,
+    "wholesalePaise": 165600,
+    "sourceUrl": "https://glaciaura.in/product/e-chen-ec-103-75se-24v-dc-ro-diaphragm-booster-pump-70-psi-0-85-lpm/",
+    "imagePath": "/catalog-images/e-chen-ec-103-75se-24v-dc-ro-diaphragm-booster-pump.jpg"
+  },
+  {
+    "id": "cruze-gold-100-24v-dc-ro-booster-pump",
+    "name": "Cruze Gold-100 24V DC RO Booster Pump",
+    "category": "Pumps",
+    "description": "RO Water Purifier Pump. Replacement pump for a reverse-osmosis system. Check the pressure, rated flow and power supply against the existing pump.",
+    "retailPaise": 215000,
+    "wholesalePaise": 172000,
+    "sourceUrl": "https://glaciaura.in/product/cruze-gold-100-24v-dc-ro-booster-pump-ro-water-purifier-pump/",
+    "imagePath": "/catalog-images/cruze-gold-100-24v-dc-ro-booster-pump.jpg"
+  },
+  {
+    "id": "blue-mount-prime-100-gpd-ro-booster-pump",
+    "name": "Blue Mount Prime 100 GPD RO Booster Pump",
+    "category": "Pumps",
+    "description": "24V DC RO Pump | BP 92 | BM Prime 100 GPD. Replacement pump for a reverse-osmosis system. Check the pressure, rated flow and power supply against the existing pump.",
+    "retailPaise": 223000,
+    "wholesalePaise": 178400,
+    "sourceUrl": "https://glaciaura.in/product/blue-mount-prime-100-gpd-ro-booster-pump-24v-dc-ro-pump-bp-92-bm-prime-100-gpd/",
+    "imagePath": "/catalog-images/blue-mount-prime-100-gpd-ro-booster-pump.jpg"
+  },
+  {
+    "id": "c-g-k-20-inch-pp-spun-filter",
+    "name": "C.G.K 20 Inch PP Spun Filter",
+    "category": "Filters",
+    "description": "5 Micron. Replacement filtration element. Match the cartridge dimensions and connection to the existing housing.",
+    "retailPaise": 21000,
+    "wholesalePaise": 16800,
+    "sourceUrl": "https://glaciaura.in/product/c-g-k-20-inch-pp-spun-filter-5-micron/",
+    "imagePath": "/catalog-images/c-g-k-20-inch-pp-spun-filter.jpg"
+  },
+  {
+    "id": "blue-mount-jumbo-spun-filter-20-inch",
+    "name": "Blue Mount Jumbo Spun Filter 20 Inch",
+    "category": "Filters",
+    "description": "Replacement filtration element. Match the cartridge dimensions and connection to the existing housing.",
+    "retailPaise": 24000,
+    "wholesalePaise": 19200,
+    "sourceUrl": "https://glaciaura.in/product/blue-mount-jumbo-spun-filter-20-inch/",
+    "imagePath": "/catalog-images/blue-mount-jumbo-spun-filter-20-inch.jpg"
+  },
+  {
+    "id": "liquid-filter-jumbo-spun-sediment-filter-20-inch",
+    "name": "Liquid Filter Jumbo Spun Sediment Filter 20 Inch",
+    "category": "Filters",
+    "description": "5 Micron. Replacement filtration element. Match the cartridge dimensions and connection to the existing housing.",
+    "retailPaise": 27000,
+    "wholesalePaise": 21600,
+    "sourceUrl": "https://glaciaura.in/product/liquid-filter-jumbo-spun-sediment-filter-20-inch-5-micron/",
+    "imagePath": "/catalog-images/liquid-filter-jumbo-spun-sediment-filter-20-inch.jpg"
+  },
+  {
+    "id": "kemflo-purefite-ps-05-5-micron-spun-filter-cartridge",
+    "name": "KEMFLO Purefite PS-05 5 Micron Spun Filter Cartridge",
+    "category": "Filters",
+    "description": "Replacement filtration element. Match the cartridge dimensions and connection to the existing housing.",
+    "retailPaise": 30000,
+    "wholesalePaise": 24000,
+    "sourceUrl": "https://glaciaura.in/product/kemflo-purefite-ps-05-5-micron-spun-filter-cartridge/",
+    "imagePath": "/catalog-images/kemflo-purefite-ps-05-5-micron-spun-filter-cartridge.jpg"
+  },
+  {
+    "id": "h2aaa-alkaline-filter-with-copper",
+    "name": "H2AAA Alkaline Filter with Copper",
+    "category": "Filters",
+    "description": "Multi-Mineral RO Post Filter. Replacement filtration element. Match the cartridge dimensions and connection to the existing housing.",
+    "retailPaise": 33000,
+    "wholesalePaise": 26400,
+    "sourceUrl": "https://glaciaura.in/product/h2aaa-alkaline-filter-with-copper-multi-mineral-ro-post-filter/",
+    "imagePath": "/catalog-images/h2aaa-alkaline-filter-with-copper.jpg"
+  },
+  {
+    "id": "captain-pure-aaa-alkaline-filter",
+    "name": "Captain Pure AAA+ Alkaline Filter",
+    "category": "Filters",
+    "description": "Antibacterial & Antioxidant RO Post Filter. Replacement filtration element. Match the cartridge dimensions and connection to the existing housing.",
+    "retailPaise": 36000,
+    "wholesalePaise": 28800,
+    "sourceUrl": "https://glaciaura.in/product/captain-pure-aaa-alkaline-filter-antibacterial-antioxidant-ro-post-filter/",
+    "imagePath": "/catalog-images/captain-pure-aaa-alkaline-filter.jpg"
+  },
+  {
+    "id": "bio-h2aaa-mineralising-filter-8-transparent-for-ro-water-purifier",
+    "name": "Bio+ H2AAA+ Mineralising Filter 8+ Transparent for RO Water Purifier",
+    "category": "Filters",
+    "description": "Replacement filtration element. Match the cartridge dimensions and connection to the existing housing.",
+    "retailPaise": 39000,
+    "wholesalePaise": 31200,
+    "sourceUrl": "https://glaciaura.in/product/bio-h2aaa-mineralising-filter-8-transparent-for-ro-water-purifier/",
+    "imagePath": "/catalog-images/bio-h2aaa-mineralising-filter-8-transparent-for-ro-water-purifier.jpg"
+  },
+  {
+    "id": "pentair-spun-filter-10-inch-for-ro-water-purifier",
+    "name": "Pentair Spun Filter 10 Inch for RO Water Purifier",
+    "category": "Filters",
+    "description": "Replacement filtration element. Match the cartridge dimensions and connection to the existing housing.",
+    "retailPaise": 42000,
+    "wholesalePaise": 33600,
+    "sourceUrl": "https://glaciaura.in/product/pentair-spun-filter-10-inch-for-ro-water-purifier/",
+    "imagePath": "/catalog-images/pentair-spun-filter-10-inch-for-ro-water-purifier.jpg"
+  },
+  {
+    "id": "blue-mount-spun-filter-10-inch-for-ro-water-purifier",
+    "name": "Blue Mount Spun Filter 10 Inch for RO Water Purifier",
+    "category": "Filters",
+    "description": "Replacement filtration element. Match the cartridge dimensions and connection to the existing housing.",
+    "retailPaise": 45000,
+    "wholesalePaise": 36000,
+    "sourceUrl": "https://glaciaura.in/product/blue-mount-spun-filter-10-inch-for-ro-water-purifier/",
+    "imagePath": "/catalog-images/blue-mount-spun-filter-10-inch-for-ro-water-purifier.jpg"
+  },
+  {
+    "id": "blue-mount-alkaline-cartridge-for-ro-water-purifier",
+    "name": "Blue Mount Alkaline Cartridge for RO Water Purifier",
+    "category": "Filters",
+    "description": "Multi Mineral Filter. Replacement filtration element. Match the cartridge dimensions and connection to the existing housing.",
+    "retailPaise": 48000,
+    "wholesalePaise": 38400,
+    "sourceUrl": "https://glaciaura.in/product/blue-mount-alkaline-cartridge-for-ro-water-purifier-multi-mineral-filter/",
+    "imagePath": "/catalog-images/blue-mount-alkaline-cartridge-for-ro-water-purifier.jpg"
+  },
+  {
+    "id": "blue-mount-anti-oxidant-alkaline-filter-bio-cera-for-ro-water-purifier",
+    "name": "Blue Mount Anti-Oxidant Alkaline Filter (Bio Cera) for RO Water Purifier",
+    "category": "Filters",
+    "description": "Replacement filtration element. Match the cartridge dimensions and connection to the existing housing.",
+    "retailPaise": 51000,
+    "wholesalePaise": 40800,
+    "sourceUrl": "https://glaciaura.in/product/blue-mount-anti-oxidant-alkaline-filter-bio-cera-for-ro-water-purifier/",
+    "imagePath": "/catalog-images/blue-mount-anti-oxidant-alkaline-filter-bio-cera-for-ro-water-purifier.jpg"
+  },
+  {
+    "id": "g-plus-qbo-ro-cabinet",
+    "name": "G Plus Qbo RO Cabinet",
+    "category": "Spares",
+    "description": "Replacement component for purifier maintenance. Check the model and connection before ordering.",
+    "retailPaise": 35000,
+    "wholesalePaise": 28000,
+    "sourceUrl": "https://glaciaura.in/product/g-plus-qbo-ro-cabinet/",
+    "imagePath": "/catalog-images/g-plus-qbo-ro-cabinet.jpg"
+  },
+  {
+    "id": "genius-black-ro-cabinet",
+    "name": "Genius Black RO Cabinet",
+    "category": "Spares",
+    "description": "Replacement component for purifier maintenance. Check the model and connection before ordering.",
+    "retailPaise": 37000,
+    "wholesalePaise": 29600,
+    "sourceUrl": "https://glaciaura.in/product/genius-black-ro-cabinet/",
+    "imagePath": "/catalog-images/genius-black-ro-cabinet.jpg"
+  },
+  {
+    "id": "apple-7-pro-black-copper-ro-cabinet",
+    "name": "Apple 7 Pro Black Copper RO Cabinet",
+    "category": "Spares",
+    "description": "Replacement component for purifier maintenance. Check the model and connection before ordering.",
+    "retailPaise": 39000,
+    "wholesalePaise": 31200,
+    "sourceUrl": "https://glaciaura.in/product/apple-7-pro-black-copper-ro-cabinet/",
+    "imagePath": "/catalog-images/apple-7-pro-black-copper-ro-cabinet.jpg"
+  },
+  {
+    "id": "aroma-ro-cabinet-metallic-copper",
+    "name": "Aroma RO Cabinet Metallic Copper",
+    "category": "Spares",
+    "description": "Replacement component for purifier maintenance. Check the model and connection before ordering.",
+    "retailPaise": 41000,
+    "wholesalePaise": 32800,
+    "sourceUrl": "https://glaciaura.in/product/aroma-ro-cabinet-metallic-copper/",
+    "imagePath": "/catalog-images/aroma-ro-cabinet-metallic-copper.jpg"
+  },
+  {
+    "id": "aquax-crux-blue-transparent-ro-cabinet",
+    "name": "AquaX Crux Blue Transparent RO Cabinet",
+    "category": "Spares",
+    "description": "Replacement component for purifier maintenance. Check the model and connection before ordering.",
+    "retailPaise": 43000,
+    "wholesalePaise": 34400,
+    "sourceUrl": "https://glaciaura.in/product/aquax-crux-blue-transparent-ro-cabinet/",
+    "imagePath": "/catalog-images/aquax-crux-blue-transparent-ro-cabinet.jpg"
+  },
+  {
+    "id": "aquax-epic-white-ro-cabinet",
+    "name": "AquaX Epic White RO Cabinet",
+    "category": "Spares",
+    "description": "Replacement component for purifier maintenance. Check the model and connection before ordering.",
+    "retailPaise": 45000,
+    "wholesalePaise": 36000,
+    "sourceUrl": "https://glaciaura.in/product/aquax-epic-white-ro-cabinet/",
+    "imagePath": "/catalog-images/aquax-epic-white-ro-cabinet.jpg"
+  },
+  {
+    "id": "aqua-xo-ro-cabinet",
+    "name": "Aqua XO RO Cabinet",
+    "category": "Spares",
+    "description": "Replacement component for purifier maintenance. Check the model and connection before ordering.",
+    "retailPaise": 47000,
+    "wholesalePaise": 37600,
+    "sourceUrl": "https://glaciaura.in/product/aqua-xo-ro-cabinet/",
+    "imagePath": "/catalog-images/aqua-xo-ro-cabinet.jpg"
+  },
+  {
+    "id": "utc-under-sink-ro-cabinet",
+    "name": "UTC Under Sink RO Cabinet",
+    "category": "Spares",
+    "description": "Replacement component for purifier maintenance. Check the model and connection before ordering.",
+    "retailPaise": 49000,
+    "wholesalePaise": 39200,
+    "sourceUrl": "https://glaciaura.in/product/utc-under-sink-ro-cabinet/",
+    "imagePath": "/catalog-images/utc-under-sink-ro-cabinet.jpg"
+  },
+  {
+    "id": "blu-aqua-ro-membrane-housing",
+    "name": "Blu Aqua RO Membrane Housing",
+    "category": "Spares",
+    "description": "Double O-Ring. Replacement component for purifier maintenance. Check the model and connection before ordering.",
+    "retailPaise": 51000,
+    "wholesalePaise": 40800,
+    "sourceUrl": "https://glaciaura.in/product/blu-aqua-ro-membrane-housing-double-o-ring/",
+    "imagePath": "/catalog-images/blu-aqua-ro-membrane-housing.jpg"
+  },
+  {
+    "id": "cruze-ro-membrane-housing",
+    "name": "Cruze RO Membrane Housing",
+    "category": "Spares",
+    "description": "Replacement component for purifier maintenance. Check the model and connection before ordering.",
+    "retailPaise": 53000,
+    "wholesalePaise": 42400,
+    "sourceUrl": "https://glaciaura.in/product/cruze-ro-membrane-housing/",
+    "imagePath": "/catalog-images/cruze-ro-membrane-housing.jpg"
+  },
+  {
+    "id": "blue-mount-ro-membrane-housing",
+    "name": "Blue Mount RO Membrane Housing",
+    "category": "Spares",
+    "description": "Replacement component for purifier maintenance. Check the model and connection before ordering.",
+    "retailPaise": 55000,
+    "wholesalePaise": 44000,
+    "sourceUrl": "https://glaciaura.in/product/blue-mount-ro-membrane-housing/",
+    "imagePath": "/catalog-images/blue-mount-ro-membrane-housing.jpg"
+  },
+  {
+    "id": "blue-mount-pre-filter-housing-10-inch",
+    "name": "Blue Mount Pre-Filter Housing 10 Inch",
+    "category": "Spares",
+    "description": "Replacement component for purifier maintenance. Check the model and connection before ordering.",
+    "retailPaise": 57000,
+    "wholesalePaise": 45600,
+    "sourceUrl": "https://glaciaura.in/product/blue-mount-pre-filter-housing-10-inch/",
+    "imagePath": "/catalog-images/blue-mount-pre-filter-housing-10-inch.jpg"
+  }
+]

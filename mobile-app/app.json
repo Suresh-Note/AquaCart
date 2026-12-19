@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "AquaCart",
+    "slug": "aquacart",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "in.aquacart.shopping",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/aquacart.png",
+        "backgroundColor": "#07544d"
+      }
+    },
+    "icon": "./assets/aquacart.png",
+    "splash": {
+      "image": "./assets/aquacart.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#07544d"
+    }
+  }
+}
