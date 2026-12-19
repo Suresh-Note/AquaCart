@@ -17,6 +17,7 @@ import { Action, Field, useTheme } from "../auth/controls";
 import { money, type Product } from "./types";
 import { photo } from "./images";
 import { Categories, Spotlight } from "./Storefront";
+import { WholesaleRow } from "../dealer/WholesaleRow";
 import { useEffect } from "react";
 
 export const sorts = [
@@ -30,6 +31,7 @@ export default function Catalog({
   cart,
   products,
   wholesale,
+  quickAdd,
   add,
   locked,
   search,
@@ -45,6 +47,7 @@ export default function Catalog({
   cart: Record<string, number>;
   products: Product[];
   wholesale: boolean;
+  quickAdd: (p: Product, quantity: number) => void;
   add: (p: Product, qty: number) => void;
   locked: boolean;
   search: string;
@@ -282,9 +285,11 @@ export default function Catalog({
       {!wishlist && !search && (
         <Categories products={products} selected={category} choose={choose} />
       )}
-      {!wishlist && !search && category === "All" && sort === "Featured" && (
-        <Spotlight products={products} open={open} />
-      )}
+      {!wholesale &&
+        !wishlist &&
+        !search &&
+        category === "All" &&
+        sort === "Featured" && <Spotlight products={products} open={open} />}
       <View style={[ui.row, { justifyContent: "space-between" }]}>
         <View style={{ flex: 1 }}>
           <Text style={[ui.title, { fontSize: 18 }]}>
@@ -293,7 +298,9 @@ export default function Catalog({
               : search
                 ? "Search results"
                 : category === "All"
-                  ? "Shop all products"
+                  ? wholesale
+                    ? "Bulk ordering"
+                    : "Shop all products"
                   : category}
           </Text>
           <Text
@@ -335,90 +342,103 @@ export default function Catalog({
             rowGap: 12,
           }}
         >
-          {filtered.slice(0, count).map((p) => (
-            <Pressable
-              key={p.id}
-              accessibilityRole="button"
-              accessibilityLabel={p.name + ", " + money(p.unitPricePaise)}
-              onPress={() => open(p)}
-              style={({ pressed }) => ({
-                opacity: pressed ? 0.8 : 1,
-                width: singleColumn ? "100%" : "48.5%",
-                overflow: "hidden",
-                backgroundColor: ui.card.backgroundColor,
-                borderRadius: 12,
-                padding: 10,
-                gap: 5,
-                borderWidth: 1,
-                borderColor: ui.card.borderColor,
-              })}
-            >
-              {/* Size the frame independently of each bundled photo's native dimensions. */}
-              <View
-                style={{
-                  width: "100%",
-                  aspectRatio: singleColumn ? 1.45 : 1,
-                  maxHeight: 260,
+          {filtered.slice(0, count).map((p) =>
+            wholesale ? (
+              <WholesaleRow
+                key={p.id}
+                product={p}
+                savedButton={heart(p)}
+                quantity={cart[p.id] ?? 0}
+                locked={locked}
+                open={() => open(p)}
+                openCart={openCart}
+                add={(n) => quickAdd(p, n)}
+              />
+            ) : (
+              <Pressable
+                key={p.id}
+                accessibilityRole="button"
+                accessibilityLabel={p.name + ", " + money(p.unitPricePaise)}
+                onPress={() => open(p)}
+                style={({ pressed }) => ({
+                  opacity: pressed ? 0.8 : 1,
+                  width: singleColumn ? "100%" : "48.5%",
                   overflow: "hidden",
-                  borderRadius: 9,
-                  backgroundColor: "#fff",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
+                  backgroundColor: ui.card.backgroundColor,
+                  borderRadius: 12,
+                  padding: 10,
+                  gap: 5,
+                  borderWidth: 1,
+                  borderColor: ui.card.borderColor,
+                })}
               >
-                <Image
-                  resizeMode="contain"
-                  source={photo(p.imagePath)}
-                  style={{ width: "96%", height: "96%" }}
-                />
-              </View>
-              <View style={{ position: "absolute", right: 6, top: 6 }}>
-                {heart(p)}
-              </View>
-              <Text style={[ui.eyebrow, { marginTop: 5, fontSize: 10 }]}>
-                {p.category}
-              </Text>
-              <Text
-                numberOfLines={singleColumn ? 3 : 2}
-                ellipsizeMode="tail"
-                style={{
-                  flexGrow: 1,
-                  minHeight: 40,
-                  fontSize: 15,
-                  lineHeight: 20,
-                  fontWeight: "600",
-                  color: ui.title.color,
-                }}
-              >
-                {p.name}
-              </Text>
-              <View
-                style={[
-                  ui.row,
-                  { gap: 4, justifyContent: "space-between", marginTop: 5 },
-                ]}
-              >
+                {/* Size the frame independently of each bundled photo's native dimensions. */}
+                <View
+                  style={{
+                    width: "100%",
+                    aspectRatio: singleColumn ? 1.45 : 1,
+                    maxHeight: 260,
+                    overflow: "hidden",
+                    borderRadius: 9,
+                    backgroundColor: "#fff",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Image
+                    resizeMode="contain"
+                    source={photo(p.imagePath)}
+                    style={{ width: "96%", height: "96%" }}
+                  />
+                </View>
+                <View style={{ position: "absolute", right: 6, top: 6 }}>
+                  {heart(p)}
+                </View>
+                <Text style={[ui.eyebrow, { marginTop: 5, fontSize: 10 }]}>
+                  {p.category}
+                </Text>
                 <Text
+                  numberOfLines={singleColumn ? 3 : 2}
+                  ellipsizeMode="tail"
+                  style={{
+                    flexGrow: 1,
+                    minHeight: 40,
+                    fontSize: 15,
+                    lineHeight: 20,
+                    fontWeight: "600",
+                    color: ui.title.color,
+                  }}
+                >
+                  {p.name}
+                </Text>
+                <View
                   style={[
-                    ui.body,
-                    {
-                      flexShrink: 1,
-                      color: ui.brand.color,
-                      fontSize: 17,
-                      fontWeight: "800",
-                    },
+                    ui.row,
+                    { gap: 4, justifyContent: "space-between", marginTop: 5 },
                   ]}
                 >
-                  {money(p.unitPricePaise)}
-                </Text>
-                <Ionicons
-                  name="arrow-forward-circle"
-                  size={25}
-                  color={ui.brand.color}
-                />
-              </View>
-            </Pressable>
-          ))}
+                  <Text
+                    style={[
+                      ui.body,
+                      {
+                        flexShrink: 1,
+                        color: ui.brand.color,
+                        fontSize: 17,
+                        fontWeight: "800",
+                      },
+                    ]}
+                  >
+                    {money(p.unitPricePaise)}
+                  </Text>
+                  <Ionicons
+                    name="arrow-forward-circle"
+                    size={25}
+                    color={ui.brand.color}
+                  />
+                </View>
+              </Pressable>
+            ),
+          )}
         </View>
       </Reveal>
       {!filtered.length && (

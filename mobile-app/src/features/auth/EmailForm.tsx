@@ -7,13 +7,15 @@ import {
 } from "firebase/auth";
 import { auth } from "../../lib/firebase";
 import { Action, Field, useTheme } from "./controls";
-export type Role = "customer" | "dealer";
+import type { Role } from "./portal";
 export function RolePicker({
   role,
   change,
+  disabled = false,
 }: {
   role: Role;
   change: (role: Role) => void;
+  disabled?: boolean;
 }) {
   return (
     <View style={{ flexDirection: "row", gap: 10 }}>
@@ -21,6 +23,7 @@ export function RolePicker({
         <View key={item} style={{ flex: 1 }}>
           <Action
             title={item === "dealer" ? "Dealer" : "Customer"}
+            disabled={disabled}
             secondary={role !== item}
             onPress={() => change(item)}
           />
@@ -120,11 +123,18 @@ export default function EmailForm({
         </View>
       </View>
       <View style={ui.card}>
-        <RolePicker role={role} change={change} />
+        <RolePicker role={role} change={change} disabled={busy} />
         <Text accessibilityRole="header" style={ui.title}>
           {role === "customer" ? "Customer" : "Dealer"}{" "}
           {register ? "registration" : "sign-in"}
         </Text>
+        {role === "dealer" && (
+          <Text style={ui.label}>
+            {register
+              ? "Use a separate business email. An admin will review your application."
+              : "Use the email you registered for your business. Wholesale prices unlock after approval."}
+          </Text>
+        )}
         <Field
           label="Email"
           value={email}

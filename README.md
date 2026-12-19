@@ -22,7 +22,9 @@ For maintainers, increase both `expo.version` and `android.versionCode` in `mobi
 
 - Search the catalog from **Home**, swipe the featured products or open **Categories**. Sort by price or name. Tap a heart to save a product to the wishlist for this account on this phone.
 - Open a product to zoom in, choose the quantity and add it to **Cart**. Tap **Add address** to enter a delivery address, pick a map pin and continue to the cart. Review the amount before placing a cash-on-delivery order.
-- Use the box icon or **Account** to open **My orders**. Customers can also open **Service** to request a visit or check a booking. Dealers get an orders shortcut and wholesale prices after approval.
+- Use the box icon or **Account** to open **My orders**. Customers can also open **Service** to request a visit or check a booking.
+- To apply for wholesale access, choose **Dealer → Create a new account**, use a separate email and submit the business name. In the admin panel, open **Dealers** and review the application. A customer email on the Dealer tab prompts the user to switch accounts or continue as a customer.
+- In version 0.2.2, an approved dealer sees their business name, order count and cart value on **Wholesale**. Tap **+5** or **+10** to add units without leaving the list, or **Choose quantity** for an exact amount. Tap the cart to review the wholesale subtotal before checkout.
 - Switch between light and dark mode in the header. The app respects the device's reduced-motion preference for its custom transitions.
 
 ## Configuration for a fresh checkout

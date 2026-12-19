@@ -7,7 +7,8 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import { auth } from "../lib/firebase";
-import EmailForm, { type Role } from "../features/auth/EmailForm";
+import EmailForm from "../features/auth/EmailForm";
+import type { Role } from "../features/auth/portal";
 import Account from "../features/profile/Account";
 import { detachOnSignOut, watchDevice } from "../features/notifications/device";
 
@@ -24,7 +25,7 @@ function AppContent() {
   useAppUpdates();
   const { ui, dark, toggle } = useTheme();
   const [user, setUser] = useState<User | null | undefined>(undefined),
-    [role, setRole] = useState<Role>("customer"),
+    [role, setRole] = useState<Role | null>(null),
     [error, setError] = useState("");
   useEffect(() => onAuthStateChanged(auth, setUser), []);
   useEffect(() => (user ? watchDevice(user.uid) : undefined), [user?.uid]);
@@ -77,7 +78,7 @@ function AppContent() {
           {user === undefined ? (
             <Text style={ui.body}>Opening your account…</Text>
           ) : (
-            <EmailForm role={role} change={setRole} />
+            <EmailForm role={role ?? "customer"} change={setRole} />
           )}
           <AppUpdates />
         </FormScroll>

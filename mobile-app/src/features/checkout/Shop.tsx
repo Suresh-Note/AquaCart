@@ -26,6 +26,7 @@ import {
   type Tab,
 } from "../../navigation/StoreNav";
 import { Categories } from "../catalog/Storefront";
+import { DealerOverview } from "../dealer/DealerOverview";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { collection, doc } from "firebase/firestore";
 import { db } from "../../lib/firebase";
@@ -103,9 +104,10 @@ export default function Shop({
   uid,
   details,
   settings,
-  wholesale = false,
+  dealer,
   service,
-}: ShopProps & { wholesale?: boolean; service?: ReactNode }) {
+}: ShopProps & { dealer?: { businessName: string }; service?: ReactNode }) {
+  const wholesale = dealer !== undefined;
   const { ui, motion } = useTheme();
   const scroll = useRef<ScrollView>(null);
   const top = useCallback(
@@ -425,6 +427,16 @@ export default function Shop({
             { paddingTop: tab === "Catalog" ? 6 : 12, paddingBottom: 22 },
           ]}
         >
+          {dealer && tab === "Catalog" && !search && category === "All" && (
+            <DealerOverview
+              businessName={dealer.businessName}
+              units={units}
+              total={ready && lineViews.every((l) => l.price > 0) ? total : null}
+              orders={error ? null : orders.length}
+              openOrders={() => go("Orders")}
+              openCart={() => go("Cart")}
+            />
+          )}
           {tab === "Catalog" && !search && (
             <Pressable
               accessibilityRole="button"
@@ -573,6 +585,10 @@ export default function Shop({
                 cart={cart}
                 products={products}
                 wholesale={wholesale}
+                quickAdd={(p, n) => {
+                  if (ready && !attempt && !locked.current)
+                    change(p, (cart[p.id] ?? 0) + n);
+                }}
                 locked={!ready || busy || !!attempt}
                 add={(p, n) => {
                   const next = (cart[p.id] ?? 0) + n;

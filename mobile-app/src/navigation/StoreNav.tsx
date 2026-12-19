@@ -75,9 +75,7 @@ export function Header({
             >
               Aqua<Text style={{ color: ui.brand.color }}>Cart</Text>
             </Text>
-            {wholesale && (
-              <Text style={[ui.eyebrow, { fontSize: 9 }]}>Wholesale</Text>
-            )}
+            {wholesale && <Text style={ui.eyebrow}>Dealer portal</Text>}
           </View>
         </View>
       ) : (
@@ -89,7 +87,11 @@ export function Header({
             adjustsFontSizeToFit
             style={[ui.title, { flex: 1, fontSize: 19 }]}
           >
-            {pages[tab][0]}
+            {wholesale && tab === "Cart"
+              ? "Bulk order"
+              : wholesale && tab === "Orders"
+                ? "Dealer orders"
+                : pages[tab][0]}
           </Text>
         </>
       )}
@@ -157,7 +159,13 @@ export function BottomNav({
         const active = t === tab,
           color = active ? ui.ocean.color : ui.label.color;
         const label =
-          t === "Cart" ? "Cart" : t === "Orders" ? "Orders" : pages[t][0];
+          t === "Cart"
+            ? "Cart"
+            : t === "Orders"
+              ? "Orders"
+              : wholesale && t === "Catalog"
+                ? "Wholesale"
+                : pages[t][0];
         return (
           <Pressable
             key={t}

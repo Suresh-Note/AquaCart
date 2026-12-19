@@ -9,7 +9,8 @@ import { doc, onSnapshot, runTransaction, updateDoc } from "firebase/firestore";
 import type { User } from "firebase/auth";
 import { db } from "../../lib/firebase";
 import { Action, Field, useTheme } from "../auth/controls";
-import { RolePicker, type Role } from "../auth/EmailForm";
+import { RolePicker } from "../auth/EmailForm";
+import { portalFor, type DealerStatus, type Role } from "../auth/portal";
 import CustomerNavigator from "../../navigation/CustomerNavigator";
 import DealerNavigator from "../../navigation/DealerNavigator";
 import NotificationSettings from "../notifications/NotificationSettings";
@@ -17,7 +18,7 @@ interface Profile {
   displayName: string;
   businessName: string;
   role: Role;
-  dealerStatus: "pending" | "approved" | "rejected" | "none";
+  dealerStatus: DealerStatus;
 }
 export default function Account({
   user,
@@ -25,13 +26,13 @@ export default function Account({
   logout,
 }: {
   user: User;
-  entryRole: Role;
+  entryRole: Role | null;
   logout: () => void;
 }) {
   const { ui } = useTheme();
 
   const [profile, setProfile] = useState<Profile | null | undefined>(undefined);
-  const [role, setRole] = useState(entryRole),
+  const [role, setRole] = useState<Role>(entryRole ?? "customer"),
     [name, setName] = useState(""),
     [business, setBusiness] = useState(""),
     [edit, setEdit] = useState(false);
@@ -102,7 +103,9 @@ export default function Account({
           {edit ? "Edit profile" : "Finish your profile"}
         </Text>
         <Text style={ui.body}>{user.email}</Text>
-        {!edit ? <RolePicker role={role} change={setRole} /> : null}
+        {!edit ? (
+          <RolePicker role={role} change={setRole} disabled={busy} />
+        ) : null}
         <Field
           label="Your name"
           value={name}
@@ -165,10 +168,40 @@ export default function Account({
         />
       </View>
     );
-  if (
-    !profile ||
-    (profile.role === "dealer" && profile.dealerStatus !== "approved")
-  )
+  const portal = profile && portalFor(profile, role);
+  if (portal === "customerMismatch" || portal === "invalid")
+    return (
+      <FormScroll contentContainerStyle={ui.page}>
+        <Text style={ui.brand}>AquaCart</Text>
+        <View style={ui.card}>
+          <Ionicons
+            name="storefront-outline"
+            size={32}
+            color={ui.brand.color}
+          />
+          <Text style={ui.title}>
+            {portal === "invalid"
+              ? "Account unavailable"
+              : "This is a customer account"}
+          </Text>
+          <Text style={ui.label}>{user.email}</Text>
+          {portal === "customerMismatch" && (
+            <>
+              <Text style={ui.body}>
+                Sign out to use your dealer email. To apply, select Dealer and
+                create a new account with a different email.
+              </Text>
+              <Action
+                title="Continue as customer"
+                onPress={() => setRole("customer")}
+              />
+            </>
+          )}
+          {signOut}
+        </View>
+      </FormScroll>
+    );
+  if (!profile || portal === "application")
     return (
       <FormScroll
         keyboardShouldPersistTaps="handled"
@@ -240,7 +273,10 @@ export default function Account({
       {signOut}
     </>
   );
-  const Navigator =
-    profile.role === "dealer" ? DealerNavigator : CustomerNavigator;
-  return <Navigator uid={user.uid} details={details} settings={settings} />;
+  const shop = { uid: user.uid, details, settings };
+  return portal === "wholesale" ? (
+    <DealerNavigator {...shop} businessName={profile.businessName} />
+  ) : (
+    <CustomerNavigator {...shop} />
+  );
 }
