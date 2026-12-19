@@ -2,11 +2,11 @@
   "expo": {
     "name": "AquaCart",
     "slug": "aquacart",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "android": {
-      "versionCode": 3,
+      "versionCode": 4,
       "package": "in.aquacart.shopping",
       "adaptiveIcon": {
         "foregroundImage": "./assets/aquacart.png",

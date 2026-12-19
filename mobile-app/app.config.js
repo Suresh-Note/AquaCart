@@ -10,7 +10,7 @@ module.exports = ({ config }) => {
     );
   return {
     ...config,
-    plugins: [...(config.plugins ?? []), "expo-notifications"],
+    plugins: [...(config.plugins ?? []), "expo-notifications", "./plugins/withAppUpdates"],
     android: {
       ...config.android,
       ...(fs.existsSync(file) ? { googleServicesFile: file } : {}),

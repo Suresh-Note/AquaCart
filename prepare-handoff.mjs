@@ -23,6 +23,7 @@ const files = [
 for (const part of ["mobile-app", "admin-panel", "firebase"])
   files.push(part + "/package.json", part + "/package-lock.json");
 
+addSource("mobile-app/plugins", /\.(js|kt)$/);
 function addSource(folder, allowed) {
   for (const item of readdirSync(resolve(root, folder), { withFileTypes: true })) {
     if (item.name.startsWith(".") || item.name === "node_modules" || item.isSymbolicLink()) continue;

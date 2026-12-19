@@ -2,11 +2,19 @@
 
 AquaCart is an Android storefront for water purifiers, parts and service bookings. Customers shop at retail prices. Approved dealers use the same catalog with wholesale pricing and bulk quantities. Both use cash on delivery.
 
-[**Download AquaCart.apk**](https://github.com/Suresh-Note/AquaCart/releases/download/v0.2.0/AquaCart.apk) for Android 7 or newer on ARM phones. Tap the downloaded file to install the interview build, then open AquaCart.
+[**Download AquaCart.apk**](https://github.com/Suresh-Note/AquaCart/releases/latest/download/AquaCart.apk) for Android 7 or newer on ARM phones. Tap the downloaded file to install the interview build, then open AquaCart.
 
 [Open the live admin panel](https://aquacart-9ca16.vercel.app). Admin access requires an authorized account. The demo credentials below work only with the local Firebase emulators.
 
 The Expo app and Next.js dashboard share Firebase Authentication and Firestore. The server checks buyer permissions, calculates order totals and manages order updates. The standalone APK connects to the deployed API without Expo Go or a development server.
+
+## Android updates
+
+If you have 0.2.0 or earlier, install the latest APK over your existing copy once. Open the app and allow notifications. Beginning with 0.2.1, AquaCart checks GitHub on launch and resume (up to once per 15 minutes) and schedules a background check every six hours. Android may delay checks for battery or network reasons. Each phone displays one local alert per new release. These alerts work independently of order messages and login.
+
+Tap the alert or use **Check for updates** on the sign-in screen or under **Account**. Choose **Update** to download. If Android asks for permission, allow AquaCart to install apps from this source and return to AquaCart. Confirm **Update** in the Android installer. You can turn the permission off afterwards. Declining alerts leaves manual checks available.
+
+For maintainers, increase both `expo.version` and `android.versionCode` in `mobile-app/app.json`. Build with the same signing certificate, then publish a stable GitHub release tagged `vX.Y.Z` with the signed asset named `AquaCart.apk` and mark it latest. The installer verifies GitHub's SHA-256 digest, package name, version and signer. This sideloaded interview build uses a test signing certificate. Keep signing material out of Git.
 
 ## Explore the app
 

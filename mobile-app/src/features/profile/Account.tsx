@@ -1,3 +1,4 @@
+import { AppUpdates } from "../notifications/AppUpdates";
 import { FormScroll } from "../../components/FormScroll";
 import { ActivityIndicator } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -234,6 +235,7 @@ export default function Account({
     <>
       <Text style={[ui.title, { fontSize: 18 }]}>Account settings</Text>
       <Referrals />
+      <AppUpdates />
       <NotificationSettings uid={user.uid} email={user.email} />
       {signOut}
     </>

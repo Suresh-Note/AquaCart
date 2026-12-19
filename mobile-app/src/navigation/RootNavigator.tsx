@@ -1,3 +1,4 @@
+import { AppUpdates, useAppUpdates } from "../features/notifications/AppUpdates";
 import { FormScroll } from "../components/FormScroll";
 import { ThemeProvider, useTheme } from "../features/auth/Theme";
 import { useEffect, useState } from "react";
@@ -20,6 +21,7 @@ export default function RootNavigator() {
   );
 }
 function AppContent() {
+  useAppUpdates();
   const { ui, dark, toggle } = useTheme();
   const [user, setUser] = useState<User | null | undefined>(undefined),
     [role, setRole] = useState<Role>("customer"),
@@ -77,6 +79,7 @@ function AppContent() {
           ) : (
             <EmailForm role={role} change={setRole} />
           )}
+          <AppUpdates />
         </FormScroll>
       )}
     </SafeAreaView>
