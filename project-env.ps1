@@ -61,23 +61,7 @@ if ($Install -or $missing) {
 }
 Write-Host 'AquaCart environment ready in this terminal.'
 
-if ($RunLocal) {
-    Set-Location -LiteralPath $PSScriptRoot
-    $ports = [Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners().Port
-    $busy = @(3000, 8080, 8081, 9099 | Where-Object { $_ -in $ports })
-    if ($busy) { throw "Local port(s) $($busy -join ', ') already in use. Close the earlier server before relaunching." }
-
-    $data = '.firebase\local-demo'
-    $options = @('--config', 'firebase.json', '--only', 'auth,firestore', '--project', 'demo-aquacart', '--export-on-exit', $data)
-    if (Test-Path "$data\firebase-export-metadata.json") { $options += @('--import', $data) }
-    Write-Host 'Starting local Firebase. Press Enter in this window after startup to save your demo and stop.'
-    $launch = 'powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File project-env.ps1 -OpenLocalApps'
-    if ($UsbPhone) { $launch += ' -UsbPhone' }
-    & node 'firebase/node_modules/firebase-tools/lib/bin/firebase.js' emulators:exec @options $launch
-    exit $LASTEXITCODE
-}
-
-if (-not ($OpenLocalApps -or $PhoneTest)) { return }
+if (-not ($RunLocal -or $OpenLocalApps -or $PhoneTest)) { return }
 $ProgressPreference = 'SilentlyContinue'
 if ($OpenLocalApps) {
     if ($env:GCLOUD_PROJECT -ne 'demo-aquacart' -or $env:FIREBASE_AUTH_EMULATOR_HOST -ne '127.0.0.1:9099' -or $env:FIRESTORE_EMULATOR_HOST -ne '127.0.0.1:8080') {
@@ -102,7 +86,7 @@ if ($OpenLocalApps) {
     $env:AQUACART_LOCAL_DEMO = '1'
     $env:EXPO_PUBLIC_FIREBASE_EMULATOR_HOST = '127.0.0.1'
     [Environment]::SetEnvironmentVariable('CI', $null, 'Process')
-} else {
+} elseif ($PhoneTest) {
     Write-Host 'Native phone test uses Firebase mobile-app-9ca16 and can send real order notifications.'
     foreach ($name in 'AQUACART_LOCAL_DEMO','FIREBASE_AUTH_EMULATOR_HOST','FIRESTORE_EMULATOR_HOST','NEXT_PUBLIC_FIREBASE_EMULATOR_HOST','EXPO_PUBLIC_FIREBASE_EMULATOR_HOST','CI') {
         [Environment]::SetEnvironmentVariable($name, $null, 'Process')
@@ -114,13 +98,20 @@ if ($OpenLocalApps) {
         if ($LASTEXITCODE) { throw "Could not forward phone port $port." }
     }
 }
-$env:EXPO_PUBLIC_API_URL = 'http://127.0.0.1:3000'
+$dashboard = 'http://127.0.0.1:3000'
+$env:EXPO_PUBLIC_API_URL = $dashboard
 $logs = Join-Path $PSScriptRoot '.firebase\launcher-logs'
 $null = [IO.Directory]::CreateDirectory($logs)
 
 function Start-LocalServer($name, $folder, $nodeArgs) {
     Write-Host "Starting $name..."
-    Start-Process -FilePath (Get-Command node.exe).Source -ArgumentList $nodeArgs -WorkingDirectory (Join-Path $PSScriptRoot $folder) -WindowStyle Hidden -PassThru -RedirectStandardOutput "$logs\$name.log" -RedirectStandardError "$logs\$name-error.log"
+    $server = Start-Process -FilePath (Get-Command node.exe).Source -ArgumentList $nodeArgs -WorkingDirectory (Join-Path $PSScriptRoot $folder) -WindowStyle Hidden -PassThru -RedirectStandardOutput "$logs\$name.log" -RedirectStandardError "$logs\$name-error.log"
+    if ($OpenLocalApps) {
+        # Keep a per-workspace record so we never stop a server just because it owns a port.
+        @{ owner = $PID; id = $server.Id; started = $server.StartTime.ToFileTimeUtc().ToString() } |
+            ConvertTo-Json | Set-Content -LiteralPath "$logs\$name.json"
+    }
+    return $server
 }
 function Find-RunningEmulator($avd) {
     foreach ($line in (& adb.exe devices)) {
@@ -171,9 +162,78 @@ function Wait-LocalServer($server, $name, $url, $readyMessage) {
     throw "$name did not start. See $logs\$name.log"
 }
 
+function Open-LocalAndroid($serial) {
+    if (-not $UsbPhone) {
+        & adb.exe -s $serial shell input keyevent KEYCODE_WAKEUP
+        & adb.exe -s $serial shell wm dismiss-keyguard
+    }
+    & adb.exe -s $serial shell am start -W -a android.intent.action.VIEW -d exp://127.0.0.1:8081 -p host.exp.exponent
+    if ($LASTEXITCODE) { throw 'Could not open AquaCart in Expo Go.' }
+}
+
+function Get-DemoServer($name) {
+    $path = "$logs\$name.json"
+    if (-not (Test-Path -LiteralPath $path)) { return }
+    try {
+        $record = Get-Content -Raw -LiteralPath $path | ConvertFrom-Json
+        $server = Get-Process -Id $record.id -ErrorAction Stop
+        if ($server.ProcessName -ne 'node' -or $server.StartTime.ToFileTimeUtc().ToString() -ne $record.started) { return }
+        $info = Get-CimInstance Win32_Process -Filter "ProcessId=$($server.Id)"
+        $expected = if ($name -eq 'Admin') { 'node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port 3000' } else { 'node_modules/expo/bin/cli start --go --localhost --port 8081' }
+        if ($info.ParentProcessId -ne $record.owner -or -not $info.CommandLine.Contains($expected)) { return }
+        $owner = Get-Process -Id $record.owner -ErrorAction SilentlyContinue
+        if ($owner -and $owner.StartTime -le $server.StartTime) { return $server }
+        Write-Host "Cleaning up the previous AquaCart $name server..."
+        & taskkill.exe /PID $server.Id /T /F | Out-Null
+    } catch { return }
+}
+
+if ($RunLocal) {
+    Set-Location -LiteralPath $PSScriptRoot
+    # Hold this handle until Firebase exits. Windows releases it even if the console is closed.
+    try {
+        $launchLock = [IO.File]::Open("$logs\local.lock", 'OpenOrCreate', 'ReadWrite', 'None')
+    } catch [IO.IOException] {
+        $launchLock = $null
+    }
+    $admin = Get-DemoServer 'Admin'
+    $mobile = Get-DemoServer 'Android'
+    $ports = [Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners().Port
+    $busy = @(3000, 8080, 8081, 9099 | Where-Object { $_ -in $ports })
+    if ($admin -and $mobile -and 8080 -in $busy -and 9099 -in $busy) {
+        Write-Host 'AquaCart is already running. Reopening the dashboard and Android app...'
+        Wait-LocalServer $admin 'Admin' "$dashboard/login"
+        Wait-LocalServer $mobile 'Android' 'http://127.0.0.1:8081/status'
+        Start-Process $dashboard
+        $serial = if ($UsbPhone) { $phone } else { Start-AndroidDevice }
+        Connect-AndroidDevice $serial
+        Open-LocalAndroid $serial
+        exit 0
+    }
+    if (-not $launchLock -or ($admin -and -not $mobile -and 9099 -in $busy)) {
+        Write-Host 'AquaCart is already starting or stopping. Check the original launcher window.'
+        exit 0
+    }
+    if ($busy) {
+        Write-Host "Ports $($busy -join ', ') are busy. If AquaCart is starting, wait for the original window to finish."
+        Write-Host 'Otherwise, stop the conflicting server and try again. No unrelated processes were stopped.'
+        exit 1
+    }
+
+    $data = '.firebase\local-demo'
+    $options = @('--config', 'firebase.json', '--only', 'auth,firestore', '--project', 'demo-aquacart', '--export-on-exit', $data)
+    if (Test-Path "$data\firebase-export-metadata.json") { $options += @('--import', $data) }
+    Write-Host 'Starting local Firebase. Press Enter in this window after startup to save your demo and stop.'
+    $launch = 'powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File project-env.ps1 -OpenLocalApps'
+    if ($UsbPhone) { $launch += ' -UsbPhone' }
+    try {
+        & node 'firebase/node_modules/firebase-tools/lib/bin/firebase.js' emulators:exec @options $launch
+    } finally { $launchLock.Dispose() }
+    exit $LASTEXITCODE
+}
+
 try {
     $admin = Start-LocalServer 'Admin' 'admin-panel' @('node_modules/next/dist/bin/next', 'dev', '--hostname', '127.0.0.1', '--port', '3000')
-    $dashboard = 'http://127.0.0.1:3000'
     Wait-LocalServer $admin 'Admin' "$dashboard/login"
     Start-Process $dashboard
     if ($PhoneTest) {
@@ -200,12 +260,7 @@ try {
     }
     $mobile = Start-LocalServer 'Android' 'mobile-app' $expoArgs
     Wait-LocalServer $mobile 'Android' 'http://127.0.0.1:8081/status' $readyMessage
-    if (-not $UsbPhone) {
-        & adb.exe -s $serial shell input keyevent KEYCODE_WAKEUP
-        & adb.exe -s $serial shell wm dismiss-keyguard
-    }
-    & adb.exe -s $serial shell am start -W -a android.intent.action.VIEW -d exp://127.0.0.1:8081 -p host.exp.exponent
-    if ($LASTEXITCODE) { throw 'Could not open AquaCart in Expo Go.' }
+    Open-LocalAndroid $serial
     $null = Read-Host 'Keep this window open. Press Enter to save local data and stop AquaCart'
 } finally {
     # Leave the interactive Android device running when development servers stop.

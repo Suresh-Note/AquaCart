@@ -1,36 +1,19 @@
 "use client";
-import { useEffect, useState } from "react";
-import { collection, onSnapshot, query, where } from "firebase/firestore";
+import { useState } from "react";
 import { clients } from "../lib/firebase-client";
-type Dealer = {
-  id: string;
-  displayName: string;
-  businessName: string;
-  email: string;
-  dealerStatus: "pending" | "approved" | "rejected";
-};
-export default function DealerApplications() {
-  const [rows, setRows] = useState<Dealer[] | null>(null),
+import { Badge, Field, Filters, Records } from "./Records";
+import { matches, dateTime, type Dealer } from "./operations";
+export default function DealerApplications({
+  rows,
+  initial = "",
+}: {
+  rows: Dealer[];
+  initial?: string;
+}) {
+  const [search, setSearch] = useState(""),
+    [filter, setFilter] = useState(initial),
     [error, setError] = useState(""),
     [busy, setBusy] = useState("");
-  useEffect(
-    () =>
-      onSnapshot(
-        query(collection(clients().db, "users"), where("role", "==", "dealer")),
-        (snap) => {
-          setRows(
-            snap.docs
-              .map((d) => ({ id: d.id, ...d.data() }) as Dealer)
-              .sort((a, b) => a.businessName.localeCompare(b.businessName)),
-          );
-        },
-        () => {
-          setRows([]);
-          setError("Could not read dealer applications.");
-        },
-      ),
-    [],
-  );
   async function decide(id: string, dealerStatus: "approved" | "rejected") {
     setBusy(id);
     setError("");
@@ -55,56 +38,60 @@ export default function DealerApplications() {
       setBusy("");
     }
   }
+  const list = rows.filter(
+    (r) =>
+      (!filter || filter === r.dealerStatus) &&
+      matches(search, r.id, r.displayName, r.businessName, r.email),
+  );
   return (
     <>
+      <Filters
+        {...{ search, setSearch, filter, setFilter }}
+        options={["pending", "approved", "rejected"]}
+        placeholder="Search business, name, email or ID"
+      />
       {error && <p role="alert">{error}</p>}
-      {!rows?.length ? (
-        <p className="empty">
-          {rows ? "No dealer applications yet." : "Loading applications…"}
-        </p>
-      ) : (
-        <div className="tableScroll">
-          <table>
-            <thead>
-              <tr>
-                {["Business", "Applicant", "Email", "Status", "Decision"].map(
-                  (h) => (
-                    <th key={h}>{h}</th>
-                  ),
-                )}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((d) => (
-                <tr key={d.id}>
-                  <td>{d.businessName}</td>
-                  <td>{d.displayName}</td>
-                  <td>{d.email}</td>
-                  <td>{d.dealerStatus}</td>
-                  <td>
-                    {d.dealerStatus === "pending" && (
-                      <>
-                        <button
-                          disabled={!!busy}
-                          onClick={() => decide(d.id, "approved")}
-                        >
-                          Approve
-                        </button>{" "}
-                        <button
-                          disabled={!!busy}
-                          onClick={() => decide(d.id, "rejected")}
-                        >
-                          Reject
-                        </button>
-                      </>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+      <Records
+        headings={["Business", "Applicant", "Email", "Status"]}
+        data={list}
+        empty="No dealer applications yet"
+        filtered={!!(search || filter)}
+        cells={(r) => [
+          <b>{r.businessName}</b>,
+          r.displayName,
+          r.email,
+          <Badge value={r.dealerStatus} />,
+        ]}
+        details={(r) => (
+          <div className="detail">
+            <dl>
+              <Field label="Dealer ID">{r.id}</Field>
+              <Field label="Business">{r.businessName}</Field>
+              <Field label="Contact">{r.email}</Field>
+              <Field label="Wholesale access">
+                {r.dealerStatus === "approved" ? "Enabled" : "Disabled"}
+              </Field>
+            </dl>
+            {r.dealerStatus === "pending" && (
+              <div className="actions">
+                <button
+                  disabled={!!busy}
+                  onClick={() => decide(r.id, "approved")}
+                >
+                  Approve
+                </button>
+                <button
+                  className="reject"
+                  disabled={!!busy}
+                  onClick={() => decide(r.id, "rejected")}
+                >
+                  Reject
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+      />
     </>
   );
 }

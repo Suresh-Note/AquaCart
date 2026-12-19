@@ -1,3 +1,4 @@
+import "@fontsource-variable/inter";
 import type { ReactNode } from "react";
 import "./styles.css";
 export const metadata = {

@@ -33,30 +33,22 @@ function Access({ user }: { user: User }) {
       ),
     [user.uid],
   );
+  const logout = () => {
+    void signOut(clients().auth).catch(() => setFailure("Could not sign out."));
+  };
+  if (allowed)
+    return (
+      <>
+        {failure && <p role="alert">{failure}</p>}
+        <Dashboard email={user.email || "Admin"} logout={logout} />
+      </>
+    );
   return (
-    <>
-      {allowed ? (
-        <Dashboard />
-      ) : (
-        <main>
-          <h1>
-            {allowed === null ? "Checking access…" : "Admin access required"}
-          </h1>
-          <p>{failure || user.email}</p>
-        </main>
-      )}
-      <div className="accountbar">
-        <button
-          onClick={() =>
-            signOut(clients().auth).catch(() =>
-              setFailure("Could not sign out."),
-            )
-          }
-        >
-          Sign out
-        </button>
-      </div>
-    </>
+    <main>
+      <h1>{allowed === null ? "Checking access…" : "Admin access required"}</h1>
+      <p>{failure || user.email}</p>
+      <button onClick={logout}>Sign out</button>
+    </main>
   );
 }
 export default function AdminGate() {

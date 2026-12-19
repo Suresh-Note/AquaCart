@@ -50,7 +50,9 @@ Use Node.js 22.13+ or 24 LTS, Android Studio with JDK 21 and Android SDK Platfor
 | Android phone | **Open-AquaCart-on-Phone.bat** | Install [Expo Go for SDK 54](https://expo.dev/go?sdkVersion=54). Connect one unlocked phone by USB, enable USB debugging and allow this PC. The launcher opens the app without a QR code. |
 | Android virtual device | **Start-AquaCart.bat** | Create a virtual device in Android Studio. The launcher prefers `AquaCart_API_34` and uses software graphics. |
 
-Keep the launcher open. Sign into the [local dashboard](http://127.0.0.1:3000) with **admin@aquacart.test** and **AquaCartLocal123!**. This account only works with the local Firebase emulators. Register a separate customer on Android. Both clients use **demo-aquacart**. Press Enter in the launcher to save data in `.firebase/local-demo` and stop the servers.
+Keep the original launcher open. Double-click **Start-AquaCart.bat** again to reopen the dashboard and Expo Go using the running demo. If Android is still booting, let the first launch finish. Press Enter in the original launcher to save data in `.firebase/local-demo` and stop the servers.
+
+Sign into the [local dashboard](http://127.0.0.1:3000) with **admin@aquacart.test** and **AquaCartLocal123!**. This account only works with the local Firebase emulators. Register a separate customer on Android. Both clients use **demo-aquacart**.
 
 ### Cash on delivery
 
