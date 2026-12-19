@@ -1,7 +1,7 @@
 import ProductPhoto from "./ProductPhoto";
 import { Reveal } from "../../components/Reveal";
 import { useState } from "react";
-import { Image, Modal, ScrollView, Pressable, Text, View } from "react-native";
+import { Image, Modal, ScrollView, Pressable, Text, View, useWindowDimensions } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Action, Field, useTheme } from "../auth/controls";
@@ -29,6 +29,8 @@ export default function Catalog({
   locked: boolean;
 }) {
   const { ui, motion } = useTheme();
+  const { width, fontScale } = useWindowDimensions();
+  const singleColumn = width < 330 || fontScale > 1.35;
   const [category, select] = useState("Purifiers"),
     [search, setSearch] = useState(""),
     [id, detail] = useState(""),
@@ -243,7 +245,8 @@ export default function Catalog({
               }}
               style={({ pressed }) => ({
                 opacity: pressed ? 0.8 : 1,
-                width: "48%",
+                width: singleColumn ? "100%" : "48.5%",
+                overflow: "hidden",
                 backgroundColor: ui.card.backgroundColor,
                 borderRadius: 17,
                 padding: 10,
@@ -252,21 +255,32 @@ export default function Catalog({
                 borderColor: ui.card.borderColor,
               })}
             >
-              <Image
-                resizeMode="contain"
-                source={photo(p.imagePath)}
+              {/* Size the frame independently of each bundled photo's native dimensions. */}
+              <View
                 style={{
                   width: "100%",
-                  aspectRatio: 1.1,
+                  aspectRatio: singleColumn ? 1.45 : 1,
+                  maxHeight: 260,
+                  overflow: "hidden",
                   borderRadius: 9,
                   backgroundColor: "#fff",
+                  alignItems: "center",
+                  justifyContent: "center",
                 }}
-              />
+              >
+                <Image
+                  resizeMode="contain"
+                  source={photo(p.imagePath)}
+                  style={{ width: "96%", height: "96%" }}
+                />
+              </View>
               <Text style={[ui.eyebrow, { marginTop: 5 }]}>{p.category}</Text>
               <Text
-                numberOfLines={3}
+                numberOfLines={singleColumn ? 3 : 2}
+                ellipsizeMode="tail"
                 style={{
                   flexGrow: 1,
+                  minHeight: 40,
                   fontSize: 15,
                   lineHeight: 20,
                   fontWeight: "600",
@@ -284,7 +298,7 @@ export default function Catalog({
                 <Text
                   style={[
                     ui.body,
-                    { flexShrink: 1, color: ui.brand.color, fontWeight: "800" },
+                    { flexShrink: 1, color: ui.brand.color, fontSize: 17, fontWeight: "800" },
                   ]}
                 >
                   {money(p.unitPricePaise)}
