@@ -2,7 +2,7 @@
 
 AquaCart is an Android storefront for water purifiers, parts and service bookings. Customers shop at retail prices. Approved dealers use the same catalog with wholesale pricing and bulk quantities. Both use cash on delivery.
 
-[**Download AquaCart.apk**](https://github.com/Suresh-Note/AquaCart/releases/download/v0.1.0/AquaCart.apk) for Android 7 or newer on ARM phones. Tap the downloaded file to install the interview build, then open AquaCart.
+[**Download AquaCart.apk**](https://github.com/Suresh-Note/AquaCart/releases/download/v0.1.1/AquaCart.apk) for Android 7 or newer on ARM phones. Tap the downloaded file to install the interview build, then open AquaCart.
 
 [Open the live admin panel](https://aquacart-9ca16.vercel.app). Admin access requires an authorized account. The demo credentials below work only with the local Firebase emulators.
 
