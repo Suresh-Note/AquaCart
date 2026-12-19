@@ -9,6 +9,7 @@ import {
 import { doc, onSnapshot } from "firebase/firestore";
 import { clients } from "../lib/firebase-client";
 import Dashboard from "./Dashboard";
+import DemoNotice from "./DemoNotice";
 
 function Access({ user }: { user: User }) {
   const [allowed, setAllowed] = useState<boolean | null>(null),
@@ -79,6 +80,7 @@ export default function AdminGate() {
     <main className="login">
       <span className="brand">AquaCart</span>
       <h1>Admin sign-in</h1>
+      <DemoNotice />
       <form onSubmit={submit}>
         <label>
           Email

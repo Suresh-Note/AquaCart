@@ -161,6 +161,25 @@ nav [aria-current] {
 .user .icon {
   margin-left: 5px;
 }
+.demo-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+  background: #fff7e7;
+  border: 1px solid #f5dfae;
+  color: #704511;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-top: 18px;
+  font-size: 13px;
+}
+.demo-notice a {
+  color: #00645d;
+  font-weight: 650;
+  text-underline-offset: 3px;
+}
 .heading {
   margin: 30px 0 23px;
 }

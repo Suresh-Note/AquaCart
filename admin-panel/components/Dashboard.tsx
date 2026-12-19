@@ -14,6 +14,7 @@ import {
 import DealerApplications from "./DealerApplications";
 import ServiceDesk from "./ServiceDesk";
 import LiveOrders from "./LiveOrders";
+import DemoNotice from "./DemoNotice";
 import { stages, labels } from "../lib/fulfillment";
 import {
   useRecords,
@@ -285,10 +286,15 @@ export default function Dashboard({
         </div>
       </header>
       <main className="wrap">
+        <DemoNotice />
         <div className="heading">
           <div>
             <h1>{overview ? "Dashboard" : tab}</h1>
-            <span className={"sync " + sync}>{sync}</span>
+            <span className={"sync " + sync}>
+              {process.env.NEXT_PUBLIC_FIREBASE_EMULATOR_HOST && sync === "Live"
+                ? "Local demo"
+                : sync}
+            </span>
           </div>
           <span className="date">
             <CalendarDays size={17} />

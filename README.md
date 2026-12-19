@@ -6,6 +6,8 @@ AquaCart is an Android storefront for water purifiers, parts and service booking
 
 [Open the live admin panel](https://aquacart-9ca16.vercel.app). Admin access requires an authorized account. The demo credentials below work only with the local Firebase emulators.
 
+**Recording an APK purchase?** Open the live admin panel and choose **Orders**. Search by the full order ID from the phone. Click a row to compare the full ID, items, amount and status. The panel opened by `Start-AquaCart.bat` uses separate local test data.
+
 The Expo app and Next.js dashboard share Firebase Authentication and Firestore. The server checks buyer permissions, calculates order totals and manages order updates. The standalone APK connects to the deployed API without Expo Go or a development server.
 
 ## Android updates
