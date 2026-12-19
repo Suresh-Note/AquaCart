@@ -241,6 +241,12 @@ test(
       buyer.email,
     );
     const push = received.find((r) => r.url === "/push")!.body;
+    const email = received.find((r) => r.url === "/email")!.body.template_params;
+    assert.equal(email.order_id, id);
+    assert.equal(email.order_status, "packed");
+    assert.equal(email.subject, "Your order is packed");
+    assert.match(email.message, /ready for dispatch/);
+    assert.ok(!email.message.includes(id));
     assert.equal(push.token, deviceB);
     assert.deepEqual(push.data, { orderId: id, status: "packed" });
     assert.match(push.notification.body, /packed/);

@@ -12,16 +12,32 @@ const key = "aquacart.appearance";
 function styles(dark: boolean) {
   const ink = dark ? "#ebfaf7" : "#103438";
   const accent = dark ? "#68e0c9" : "#086455";
-  const line = dark ? "#32515b" : "#ccdfdc";
+  const line = dark ? "#2b4a51" : "#d8e7e5";
   const secondary = dark ? "#204340" : "#ddf1eb";
   const surface = dark ? "#132b33" : "#ffffff";
   return StyleSheet.create({
-    screen: { flex: 1, backgroundColor: dark ? "#091c23" : "#f1f7f6" },
+    screen: { flex: 1, backgroundColor: dark ? "#081b23" : "#f4f9f8" },
+    row: { flexDirection: "row", alignItems: "center", gap: 10 },
+    eyebrow: {
+      fontWeight: "800",
+      fontSize: 11,
+      letterSpacing: 1.2,
+      color: accent,
+      textTransform: "uppercase",
+    },
+    iconButton: {
+      minWidth: 44,
+      minHeight: 44,
+      alignItems: "center",
+      justifyContent: "center",
+      borderRadius: 22,
+    },
     page: {
       alignSelf: "center",
       width: "100%",
       maxWidth: 680,
-      padding: 18,
+      padding: 16,
+      paddingBottom: 36,
       gap: 14,
     },
     brand: {
@@ -56,7 +72,7 @@ function styles(dark: boolean) {
       color: dark ? "#adcacb" : "#3d635e",
     },
     action: {
-      minHeight: 47,
+      minHeight: 48,
       alignItems: "center",
       justifyContent: "center",
       paddingHorizontal: 12,

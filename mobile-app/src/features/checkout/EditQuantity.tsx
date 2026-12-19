@@ -14,7 +14,7 @@ export default function EditQuantity({
   change: (n: number) => void;
   disabled: boolean;
 }) {
-  const { ui } = useTheme();
+  const { ui, motion } = useTheme();
   const [open, show] = useState(false),
     [draft, setDraft] = useState("");
   return (
@@ -31,7 +31,7 @@ export default function EditQuantity({
       <Modal
         visible={open}
         transparent
-        animationType="fade"
+        animationType={motion ? "fade" : "none"}
         onRequestClose={() => show(false)}
       >
         <SafeAreaView

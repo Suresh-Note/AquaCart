@@ -1,7 +1,9 @@
 import ProductPhoto from "./ProductPhoto";
 import { Reveal } from "../../components/Reveal";
 import { useState } from "react";
-import { Image, Pressable, Text, View } from "react-native";
+import { Image, Modal, ScrollView, Pressable, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Action, Field, useTheme } from "../auth/controls";
 import { money, type Product } from "./types";
 import { photo } from "./images";
@@ -14,17 +16,19 @@ const categories = [
   "Spares",
 ];
 export default function Catalog({
+  cart,
   products,
   wholesale,
   add,
   locked,
 }: {
+  cart: Record<string, number>;
   products: Product[];
   wholesale: boolean;
   add: (p: Product, qty: number) => void;
   locked: boolean;
 }) {
-  const { ui } = useTheme();
+  const { ui, motion } = useTheme();
   const [category, select] = useState("Purifiers"),
     [search, setSearch] = useState(""),
     [id, detail] = useState(""),
@@ -36,46 +40,132 @@ export default function Catalog({
       (category === "All" || category === p.category) &&
       p.name.toLowerCase().includes(search.trim().toLowerCase()),
   );
-  if (product)
-    return (
-      <Reveal key={product.id}>
-        <View style={ui.card}>
-          <Action
-            title="Back to catalog"
-            secondary
-            onPress={() => detail("")}
-          />
-          <ProductPhoto name={product.name} source={photo(product.imagePath)} />
-          <Text style={ui.label}>{product.category}</Text>
-          <Text style={ui.title}>{product.name}</Text>
-          <Text style={ui.body}>{product.description}</Text>
-          <Text style={ui.body}>
-            {money(product.unitPricePaise)} per unit ·{" "}
-            {wholesale ? "Wholesale" : "Retail"}
-          </Text>
-          <Field
-            label={`Quantity (1–${product.maxQuantity})`}
-            value={qty}
-            onChangeText={setQty}
-            keyboardType="number-pad"
-          />
-          <Action
-            title="Add to cart"
-            disabled={
-              locked ||
-              !/^\d+$/.test(qty) ||
-              Number(qty) < 1 ||
-              Number(qty) > product.maxQuantity
-            }
-            onPress={() => add(product, Number(qty))}
-          />
-        </View>
-      </Reveal>
-    );
+  const remaining = product
+    ? Math.max(0, product.maxQuantity - (cart[product.id] ?? 0))
+    : 0;
+  const valid =
+    /^\d+$/.test(qty) && Number(qty) > 0 && Number(qty) <= remaining;
+  const sheet = product && (
+    <Modal
+      visible
+      onRequestClose={() => detail("")}
+      animationType={motion ? "slide" : "none"}
+    >
+      <SafeAreaView style={ui.screen}>
+        <ScrollView
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={ui.page}
+        >
+          <View style={ui.card}>
+            <Action
+              title="Back to catalog"
+              secondary
+              onPress={() => detail("")}
+            />
+            <ProductPhoto
+              name={product.name}
+              source={photo(product.imagePath)}
+            />
+            <Text style={ui.label}>{product.category}</Text>
+            <Text style={ui.title}>{product.name}</Text>
+            <Text style={ui.body}>{product.description}</Text>
+            <Text
+              style={[ui.body, { fontWeight: "700", color: ui.brand.color }]}
+            >
+              {money(product.unitPricePaise)} per unit ·{" "}
+              {wholesale ? "Wholesale" : "Retail"}
+            </Text>
+            {remaining > 0 ? (
+              <>
+                <Field
+                  label={`Quantity (1–${remaining})`}
+                  value={qty}
+                  onChangeText={setQty}
+                  selectTextOnFocus
+                  keyboardType="number-pad"
+                />
+                <View style={ui.row}>
+                  {(wholesale ? [1, 5, 10, 25] : [1, 2, 3])
+                    .filter((n) => n <= remaining)
+                    .map((n) => (
+                      <Pressable
+                        key={n}
+                        accessibilityRole="button"
+                        accessibilityLabel={n + " units"}
+                        accessibilityState={{ selected: qty === String(n) }}
+                        onPress={() => setQty(String(n))}
+                        style={[
+                          ui.iconButton,
+                          qty === String(n) ? ui.action : ui.secondary,
+                        ]}
+                      >
+                        <Text
+                          style={[
+                            ui.actionText,
+                            qty !== String(n) && ui.secondaryText,
+                          ]}
+                        >
+                          {n}
+                        </Text>
+                      </Pressable>
+                    ))}
+                </View>
+              </>
+            ) : (
+              <Text style={ui.body}>
+                Your cart already has the maximum quantity.
+              </Text>
+            )}
+            <Action
+              title={
+                valid
+                  ? "Add to cart · " +
+                    money(product.unitPricePaise * Number(qty))
+                  : "Add to cart"
+              }
+              disabled={locked || !valid}
+              onPress={() => add(product, Number(qty))}
+            />
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    </Modal>
+  );
   return (
     <>
+      {sheet}
+      <View
+        style={[ui.row, { justifyContent: "space-between", flexWrap: "wrap" }]}
+      >
+        <Text style={ui.title}>
+          {wholesale ? "Wholesale store" : "Water care"}
+        </Text>
+        <View
+          style={[
+            ui.row,
+            ui.secondary,
+            {
+              paddingHorizontal: 10,
+              paddingVertical: 7,
+              borderRadius: 20,
+              gap: 5,
+            },
+          ]}
+        >
+          <Ionicons
+            name={wholesale ? "storefront-outline" : "pricetag-outline"}
+            size={15}
+            color={ui.brand.color}
+          />
+          <Text style={[ui.eyebrow, { letterSpacing: 0.5 }]}>
+            {wholesale ? "Wholesale" : "Retail"} prices
+          </Text>
+        </View>
+      </View>
       <Field
         label="Search products"
+        placeholder="Search by product or brand"
+        returnKeyType="search"
         value={search}
         onChangeText={(v) => {
           setSearch(v);
@@ -83,7 +173,11 @@ export default function Catalog({
           setCount(12);
         }}
       />
-      <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ gap: 7 }}
+      >
         {categories.map((c) => (
           <Pressable
             key={c}
@@ -94,7 +188,9 @@ export default function Catalog({
               setCount(12);
             }}
             style={{
-              borderRadius: 16,
+              borderRadius: 22,
+              minHeight: 44,
+              justifyContent: "center",
               paddingHorizontal: 13,
               paddingVertical: 9,
               backgroundColor:
@@ -112,59 +208,110 @@ export default function Catalog({
             </Text>
           </Pressable>
         ))}
-      </View>
-      <Text style={ui.label}>{filtered.length} products</Text>
-      <View
-        style={{
-          flexDirection: "row",
-          flexWrap: "wrap",
-          justifyContent: "space-between",
-          rowGap: 12,
-        }}
-      >
-        {filtered.slice(0, count).map((p) => (
-          <Pressable
-            key={p.id}
-            accessibilityRole="button"
-            accessibilityLabel={p.name + ", " + money(p.unitPricePaise)}
-            onPress={() => {
-              detail(p.id);
-              setQty(wholesale ? "5" : "1");
-            }}
-            style={{
-              width: "48%",
-              backgroundColor: ui.card.backgroundColor,
-              borderRadius: 12,
-              padding: 10,
-              gap: 5,
-              borderWidth: 1,
-              borderColor: ui.card.borderColor,
-            }}
-          >
-            <Image
-              resizeMode="contain"
-              source={photo(p.imagePath)}
-              style={{
-                width: "100%",
-                height: 120,
-                borderRadius: 9,
-                backgroundColor: "#fff",
+      </ScrollView>
+      <Text style={ui.label} accessibilityLiveRegion="polite">
+        {filtered.length} {filtered.length === 1 ? "product" : "products"} ·{" "}
+        {category === "All" ? "All categories" : category}
+      </Text>
+      <Reveal key={category}>
+        <View
+          style={{
+            flexDirection: "row",
+            flexWrap: "wrap",
+            justifyContent: "space-between",
+            rowGap: 12,
+          }}
+        >
+          {filtered.slice(0, count).map((p) => (
+            <Pressable
+              key={p.id}
+              accessibilityRole="button"
+              accessibilityLabel={p.name + ", " + money(p.unitPricePaise)}
+              onPress={() => {
+                detail(p.id);
+                setQty(
+                  String(
+                    Math.max(
+                      1,
+                      Math.min(
+                        wholesale ? 5 : 1,
+                        p.maxQuantity - (cart[p.id] ?? 0),
+                      ),
+                    ),
+                  ),
+                );
               }}
-            />
-            <Text style={ui.label}>{p.category}</Text>
-            <Text style={{ fontWeight: "600", color: ui.title.color }}>
-              {p.name}
-            </Text>
-            <Text
-              style={[ui.body, { color: ui.brand.color, fontWeight: "700" }]}
+              style={({ pressed }) => ({
+                opacity: pressed ? 0.8 : 1,
+                width: "48%",
+                backgroundColor: ui.card.backgroundColor,
+                borderRadius: 17,
+                padding: 10,
+                gap: 5,
+                borderWidth: 1,
+                borderColor: ui.card.borderColor,
+              })}
             >
-              {money(p.unitPricePaise)}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
+              <Image
+                resizeMode="contain"
+                source={photo(p.imagePath)}
+                style={{
+                  width: "100%",
+                  aspectRatio: 1.1,
+                  borderRadius: 9,
+                  backgroundColor: "#fff",
+                }}
+              />
+              <Text style={[ui.eyebrow, { marginTop: 5 }]}>{p.category}</Text>
+              <Text
+                numberOfLines={3}
+                style={{
+                  flexGrow: 1,
+                  fontSize: 15,
+                  lineHeight: 20,
+                  fontWeight: "600",
+                  color: ui.title.color,
+                }}
+              >
+                {p.name}
+              </Text>
+              <View
+                style={[
+                  ui.row,
+                  { gap: 4, justifyContent: "space-between", marginTop: 5 },
+                ]}
+              >
+                <Text
+                  style={[
+                    ui.body,
+                    { flexShrink: 1, color: ui.brand.color, fontWeight: "800" },
+                  ]}
+                >
+                  {money(p.unitPricePaise)}
+                </Text>
+                <Ionicons
+                  name="arrow-forward-circle"
+                  size={25}
+                  color={ui.brand.color}
+                />
+              </View>
+            </Pressable>
+          ))}
+        </View>
+      </Reveal>
       {!filtered.length && (
-        <Text style={ui.body}>No products match this search.</Text>
+        <View style={ui.card}>
+          <Text style={ui.body}>No products match this search.</Text>
+          <Action
+            title="Clear filters"
+            secondary
+            onPress={() => {
+              setSearch("");
+              select("All");
+              setCount(12);
+            }}
+          />
+        </View>
       )}
       {count < filtered.length && (
         <Action

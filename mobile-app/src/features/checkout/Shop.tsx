@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState } from "react";
-import { Alert, Image, Text, View } from "react-native";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Alert, BackHandler, Image, Pressable, Text, View } from "react-native";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { usePageTop } from "../../navigation/PageTop";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { collection, doc } from "firebase/firestore";
 import { db } from "../../lib/firebase";
@@ -25,7 +27,13 @@ type Attempt = {
   items: CartLine[];
   deliveryAddress: DeliveryAddress;
 };
-type Tab = "Catalog" | "Cart" | "Orders";
+const tabs = {
+  Catalog: "grid-outline",
+  Cart: "bag-handle-outline",
+  Orders: "receipt-outline",
+  Service: "build-outline",
+} as const;
+type Tab = keyof typeof tabs;
 interface Result {
   orderId: string;
   amountPaise: number;
@@ -71,11 +79,14 @@ function OrderProgress({ stage }: { stage: string }) {
 export default function Shop({
   uid,
   wholesale = false,
+  service,
 }: {
   uid: string;
   wholesale?: boolean;
+  service?: ReactNode;
 }) {
   const { ui } = useTheme();
+  const top = usePageTop();
   const storageKey = "aquacart:cod:" + uid,
     draftKey = "aquacart:cart:" + uid;
   const [tab, setTab] = useState<Tab>("Catalog"),
@@ -95,6 +106,18 @@ export default function Shop({
   const current = attempt
     ? orders.find((o) => o.attemptId === attempt.attemptId)
     : undefined;
+  useEffect(() => {
+    top();
+    if (tab === "Catalog") return;
+    const listener = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (!locked.current) {
+        setTab("Catalog");
+        say("");
+      }
+      return true;
+    });
+    return () => listener.remove();
+  }, [tab, top]);
   useEffect(() => {
     let active = true;
     setLoadError("");
@@ -273,29 +296,91 @@ export default function Shop({
   const units = lines.reduce((s, l) => s + l.quantity, 0);
   return (
     <>
-      <Text style={ui.title}>
-        {wholesale ? "Wholesale store" : "Water care store"}
-      </Text>
-      <View style={{ flexDirection: "row", gap: 8 }}>
-        {(["Catalog", "Cart", "Orders"] as const).map((t) => (
-          <View key={t} style={{ flex: 1 }}>
-            <Action
-              secondary={tab !== t}
-              title={t === "Cart" && units ? t + " (" + units + ")" : t}
-              onPress={() => {
-                setTab(t);
-                say("");
-              }}
-            />
-          </View>
-        ))}
+      <View
+        style={[
+          ui.row,
+          {
+            gap: 3,
+            padding: 4,
+            borderRadius: 18,
+            backgroundColor: ui.card.backgroundColor,
+            borderColor: ui.card.borderColor,
+            borderWidth: 1,
+          },
+        ]}
+      >
+        {(Object.keys(tabs) as Tab[])
+          .filter((t) => t !== "Service" || service)
+          .map((t) => {
+            const active = tab === t,
+              color = active ? ui.actionText.color : ui.label.color;
+            return (
+              <Pressable
+                key={t}
+                accessibilityRole="tab"
+                accessibilityLabel={
+                  t === "Service"
+                    ? "Service bookings"
+                    : t === "Cart"
+                      ? "Cart, " + units + " items"
+                      : t
+                }
+                accessibilityState={{ selected: active, disabled: busy }}
+                disabled={busy}
+                onPress={() => {
+                  setTab(t);
+                  say("");
+                }}
+                style={({ pressed }) => ({
+                  flex: 1,
+                  paddingVertical: 9,
+                  alignItems: "center",
+                  gap: 4,
+                  borderRadius: 14,
+                  backgroundColor: active
+                    ? ui.action.backgroundColor
+                    : pressed
+                      ? ui.secondary.backgroundColor
+                      : "transparent",
+                })}
+              >
+                <View>
+                  <Ionicons name={tabs[t]} size={21} color={color} />
+                  {t === "Cart" && units > 0 && (
+                    <Text
+                      style={{
+                        position: "absolute",
+                        left: 16,
+                        top: -6,
+                        minWidth: 17,
+                        textAlign: "center",
+                        borderRadius: 10,
+                        paddingHorizontal: 4,
+                        backgroundColor: "#ffcf78",
+                        color: "#493006",
+                        fontWeight: "800",
+                        fontSize: 10,
+                        lineHeight: 16,
+                      }}
+                    >
+                      {units > 99 ? "99+" : units}
+                    </Text>
+                  )}
+                </View>
+                <Text style={{ fontSize: 12, fontWeight: "700", color }}>
+                  {t}
+                </Text>
+              </Pressable>
+            );
+          })}
       </View>
+      {tab === "Service" && service}
       {message && (
         <Text accessibilityLiveRegion="polite" style={ui.body}>
           {message}
         </Text>
       )}
-      {loadError && (
+      {loadError && tab !== "Service" && tab !== "Orders" && (
         <>
           <Text style={ui.error}>{loadError}</Text>
           <Action
@@ -307,6 +392,7 @@ export default function Shop({
       {tab === "Catalog" &&
         (products.length ? (
           <Catalog
+            cart={cart}
             products={products}
             wholesale={wholesale}
             locked={!ready || busy || !!attempt}
@@ -334,7 +420,22 @@ export default function Shop({
         (!ready ? (
           <Text style={ui.body}>Opening cart…</Text>
         ) : !lines.length ? (
-          <Text style={ui.body}>Your cart is empty.</Text>
+          <Reveal>
+            <View
+              style={[ui.card, { alignItems: "center", paddingVertical: 30 }]}
+            >
+              <Ionicons
+                name="bag-handle-outline"
+                size={42}
+                color={ui.brand.color}
+              />
+              <Text style={ui.title}>Your cart is empty</Text>
+              <Action
+                title="Browse catalog"
+                onPress={() => setTab("Catalog")}
+              />
+            </View>
+          </Reveal>
         ) : (
           <>
             {lineViews.map((l) => (
@@ -404,7 +505,18 @@ export default function Shop({
                 )}
               </View>
             ))}
-            <Text style={ui.title}>Total {money(total)}</Text>
+            <View
+              style={[
+                ui.row,
+                { justifyContent: "space-between", flexWrap: "wrap" },
+              ]}
+            >
+              <Text style={ui.label}>
+                {units} {units === 1 ? "unit" : "units"} ·{" "}
+                {wholesale ? "Wholesale" : "Retail"}
+              </Text>
+              <Text style={ui.brand}>Total {money(total)}</Text>
+            </View>
             {attempt ? (
               <Text style={ui.body}>
                 {attempt.deliveryAddress.text} ·{" "}
@@ -492,11 +604,38 @@ export default function Shop({
               <Text style={ui.body} selectable>
                 {o.id}
               </Text>
-              {(o.items ?? [o]).map((l) => (
-                <Text style={ui.body} key={l.productId}>
-                  {l.productName} · {l.quantity} × {money(l.unitPricePaise)}
-                </Text>
-              ))}
+              {(o.items ?? [o]).map((l) => {
+                const item = products.find((p) => p.id === l.productId);
+                return (
+                  <View style={ui.row} key={l.productId}>
+                    {item && (
+                      <Image
+                        resizeMode="contain"
+                        source={photo(item.imagePath)}
+                        style={{
+                          width: 54,
+                          height: 54,
+                          borderRadius: 10,
+                          backgroundColor: "white",
+                        }}
+                      />
+                    )}
+                    <View style={{ flex: 1, gap: 3 }}>
+                      <Text
+                        style={[
+                          ui.body,
+                          { fontWeight: "600", color: ui.title.color },
+                        ]}
+                      >
+                        {l.productName}
+                      </Text>
+                      <Text style={ui.label}>
+                        {l.quantity} × {money(l.unitPricePaise)}
+                      </Text>
+                    </View>
+                  </View>
+                );
+              })}
               <Text style={ui.body}>Total {money(o.amountPaise)}</Text>
               {o.deliveryAddress && (
                 <Text style={ui.body}>

@@ -20,6 +20,13 @@ const copy: Record<Stage, string> = {
   shipped: "Your order has shipped.",
   delivered: "Your order has been delivered.",
 };
+// The email shows the order ID in its own row. SMS and push include it inline.
+const emailCopy: Record<Stage, [string, string]> = {
+  processing: ["Your order is confirmed", "We’ve received your order and are preparing your items. We’ll let you know when they’re packed."],
+  packed: ["Your order is packed", "Your items are packed and ready for dispatch. We’ll let you know when they’re on the way."],
+  shipped: ["Your order is on its way", "Your order has shipped. Please have the order total ready in cash when it arrives."],
+  delivered: ["Your order was delivered", "Your delivery is complete and cash payment has been recorded. Thank you for choosing AquaCart."],
+};
 function message(n: Notice) {
   const title = n.stage === "processing"
     ? "AquaCart order confirmed"
@@ -114,8 +121,8 @@ export function notificationSender(
         accessToken: accessToken || undefined,
         template_params: {
           to_email: recipient,
-          subject: title,
-          message: body,
+          subject: emailCopy[n.stage][0],
+          message: emailCopy[n.stage][1],
           order_id: n.orderId,
           order_status: n.stage,
         },
