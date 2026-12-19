@@ -2,9 +2,27 @@
 
 AquaCart is an Android storefront for water purifiers, parts and service bookings. Customers shop at retail prices. Approved dealers use the same catalog with wholesale pricing and bulk quantities. Both use cash on delivery.
 
-[Open the live admin panel](https://aquacart-9ca16.vercel.app) ? Admin access requires an authorized account. The demo credentials below work only with the local Firebase emulators.
+[Open the live admin panel](https://aquacart-9ca16.vercel.app). Admin access requires an authorized account. The demo credentials below work only with the local Firebase emulators.
 
 The Expo app and Next.js dashboard share Firebase Authentication and Firestore. The server checks buyer permissions, calculates order totals and manages order updates. The standalone APK connects to the deployed API without Expo Go or a development server.
+
+## Configuration for a fresh checkout
+
+The local demo uses the Firebase emulators. For a connected build, create a file named `.env` in the repository root. The blank entries below are placeholders. Keep real credentials outside Git.
+
+```dotenv
+EXPO_PUBLIC_API_URL=https://aquacart-9ca16.vercel.app
+GOOGLE_APPLICATION_CREDENTIALS=
+FIREBASE_SERVICE_ACCOUNT_JSON=
+EMAILJS_SERVICE_ID=
+EMAILJS_TEMPLATE_ID=
+EMAILJS_PUBLIC_KEY=
+EMAILJS_PRIVATE_KEY=
+TEXTBEE_DEVICE_ID=
+TEXTBEE_API_KEY=
+```
+
+The Android build needs the HTTPS origin and its Firebase client configuration. Only the Next.js server needs the provider keys and Firebase Admin credentials. Use a service account file path locally or a private JSON environment variable on the server. The local demo credentials have no access to the live project.
 
 ## Run the local demo on Windows
 
@@ -177,8 +195,8 @@ Rehearse on the recording device. Aim for 2 minutes 40 seconds and keep the reco
 | 0:00–0:25 | Arrange the phone, admin panel and Firestore side by side. Log in, scroll through the catalog, open a product and demonstrate zoom or dark mode. |
 | 0:25–0:45 | Add to cart and select the delivery address on the map. |
 | 0:45–1:25 | Confirm a cash-on-delivery order. Show the new processing status and the same order ID on the phone, auto-updating admin panel and Firestore. Keep the sync segment continuous at normal speed and hold each ID for about five seconds. |
-| 1:25–1:45 | Show the new push notification, email and SMS on the receiving devices. |
+| 1:25–1:45 | Show the alerts actually received on the test devices. Identify any channel awaiting configuration. |
 | 1:45–2:15 | Approve a dealer, sign in as that dealer and show wholesale pricing, a bulk order and its history. |
-| 2:15–2:40 | Switch to the separate automation project and show its schedule, a past scheduled run and the published Instagram post with its image, caption and hashtags. |
+| 2:15–2:40 | Show a customer service request in the service desk. Update the booking and show the new status on Android. |
 
 Keep the two source folders separate. Before sharing, verify that the video and project links are viewable without signing in. Use the Round 1 form in the invitation email.
